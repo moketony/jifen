@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f6e56"/>
+      <stop offset="100%" stop-color="#084c3c"/>
+    </linearGradient>
+    <linearGradient id="cup" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd166"/>
+      <stop offset="100%" stop-color="#f0a830"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+
+  <!-- 奖杯把手 -->
+  <path d="M164 176h-44c0 52 26 84 62 92" fill="none" stroke="#ffd166" stroke-width="22" stroke-linecap="round" opacity="0.55"/>
+  <path d="M348 176h44c0 52-26 84-62 92" fill="none" stroke="#ffd166" stroke-width="22" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- 奖杯杯身 -->
+  <path d="M164 152h184v52c0 60-38 104-92 104s-92-44-92-104z" fill="url(#cup)"/>
+  <rect x="152" y="140" width="208" height="30" rx="15" fill="#ffe9a8"/>
+
+  <!-- 杯身高光 -->
+  <path d="M196 176v44c0 22 10 42 26 54" fill="none" stroke="#fff3d6" stroke-width="14" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- 杯柱与底座 -->
+  <rect x="238" y="304" width="36" height="56" rx="8" fill="#e09a2a"/>
+  <rect x="196" y="356" width="120" height="24" rx="12" fill="#d18f22"/>
+  <rect x="176" y="380" width="160" height="34" rx="17" fill="#c07f1c"/>
+
+  <!-- 星星 -->
+  <path d="M256 186l12 26 28 4-20 20 5 28-25-13-25 13 5-28-20-20 28-4z" fill="#fff8e6"/>
+
+  <!-- 装饰圆点 -->
+  <circle cx="96" cy="112" r="9" fill="#9fe1cb" opacity="0.85"/>
+  <circle cx="416" cy="112" r="9" fill="#9fe1cb" opacity="0.85"/>
+  <circle cx="130" cy="424" r="7" fill="#f0997b" opacity="0.8"/>
+  <circle cx="382" cy="424" r="7" fill="#f0997b" opacity="0.8"/>
+</svg>
