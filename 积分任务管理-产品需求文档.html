@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>积分任务管理 · 产品需求文档 PRD v1.1</title>
+<style>
+:root{
+  --bg:#FAFAF9; --card:#FFFFFF; --line:#E7E5E4; --line2:#D6D3D1;
+  --t1:#1C1917; --t2:#57534E; --t3:#8B857F;
+  --ac:#0F6E56; --ac-s:#E1F5EE;
+  --blue:#185FA5; --blue-s:#E6F1FB;
+  --amber:#854F0B; --amber-s:#FAEEDA;
+  --red:#A32D2D; --red-s:#FCEBEB;
+  --purple:#534AB7; --purple-s:#EEEDFE;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  background:var(--bg); color:var(--t1); font-size:14.5px; line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{display:flex; max-width:1400px; margin:0 auto; align-items:flex-start}
+
+/* ── 侧边目录 ── */
+nav{
+  width:250px; flex:0 0 250px; position:sticky; top:0; height:100vh;
+  overflow-y:auto; padding:28px 16px 40px 20px; border-right:1px solid var(--line);
+  background:var(--bg);
+}
+nav .nt{font-size:11px;letter-spacing:.12em;color:var(--t3);font-weight:500;padding:0 10px 12px}
+nav a{
+  display:block; padding:5px 10px; margin:1px 0; border-radius:7px;
+  color:var(--t2); text-decoration:none; font-size:13.5px; line-height:1.5;
+}
+nav a:hover{background:#F0EFEC;color:var(--t1)}
+nav a.sub{padding-left:22px;font-size:13px;color:var(--t3)}
+nav a.sub:hover{color:var(--t1)}
+nav hr{border:none;border-top:1px solid var(--line);margin:14px 10px}
+
+/* ── 正文 ── */
+main{flex:1; min-width:0; padding:44px 56px 120px; background:var(--card); border-right:1px solid var(--line)}
+
+.hero{border-bottom:1px solid var(--line); padding-bottom:30px; margin-bottom:34px}
+.hero .kicker{font-size:12px;letter-spacing:.16em;color:var(--ac);font-weight:500;margin-bottom:12px}
+.hero h1{font-size:30px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.hero .lead{margin-top:12px;font-size:15px;color:var(--t2);max-width:760px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.meta span{font-size:12px;color:var(--t2);background:#F5F5F4;border:1px solid var(--line);padding:3px 11px;border-radius:20px}
+
+h2{
+  font-size:21px;font-weight:600;margin:52px 0 6px;padding-top:8px;
+  letter-spacing:-.005em;scroll-margin-top:20px;
+}
+h2 .no{color:var(--ac);font-size:13px;font-weight:500;display:block;margin-bottom:4px;letter-spacing:.08em}
+h3{font-size:16.5px;font-weight:600;margin:30px 0 8px;color:var(--t1)}
+h4{font-size:14.5px;font-weight:600;margin:20px 0 6px;color:var(--t2)}
+p{margin:9px 0;color:var(--t2)}
+p strong,li strong{color:var(--t1);font-weight:600}
+ul,ol{margin:9px 0 9px 22px;color:var(--t2)}
+li{margin:4px 0}
+code{background:#F5F5F4;border:1px solid var(--line);padding:1px 6px;border-radius:5px;font-size:12.5px;font-family:ui-monospace,"SF Mono",Consolas,monospace;color:var(--t1)}
+blockquote{margin:14px 0;padding:12px 18px;background:#F5F5F4;border-left:3px solid var(--ac);border-radius:0 8px 8px 0;color:var(--t2)}
+blockquote p{margin:4px 0}
+
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px}
+th{text-align:left;font-weight:600;font-size:12.5px;color:var(--t2);background:#F5F5F4;padding:9px 12px;border:1px solid var(--line);white-space:nowrap}
+td{padding:9px 12px;border:1px solid var(--line);color:var(--t2);vertical-align:top}
+tr td:first-child{color:var(--t1);font-weight:500}
+table tbody tr:hover{background:#FCFCFB}
+
+.tag{display:inline-block;font-size:11px;font-weight:500;padding:1px 8px;border-radius:5px;white-space:nowrap}
+.t-p0{background:var(--red-s);color:var(--red)}
+.t-p1{background:var(--amber-s);color:var(--amber)}
+.t-p2{background:#F1EFE8;color:var(--t3)}
+.t-new{background:var(--ac-s);color:var(--ac)}
+.t-blue{background:var(--blue-s);color:var(--blue)}
+.t-purple{background:var(--purple-s);color:var(--purple)}
+
+.card{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:18px 0;background:#FCFCFB}
+.card.hl{background:var(--ac-s);border-color:#9FE1CB}
+.card.warn{background:var(--amber-s);border-color:#FAC775}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+.box{border:1px solid var(--line);border-radius:11px;padding:15px 17px;background:#FCFCFB}
+.box .bt{font-weight:600;font-size:14px;margin-bottom:5px}
+.box p{font-size:13.5px;margin:3px 0}
+
+figure{margin:22px 0;padding:16px;background:#FCFCFB;border:1px solid var(--line);border-radius:12px}
+figcaption{font-size:12.5px;color:var(--t3);text-align:center;margin-top:8px}
+svg{display:block;width:100%;height:auto}
+
+.rule{background:var(--ac-s);border:1px solid #9FE1CB;border-radius:10px;padding:14px 18px;margin:14px 0}
+.rule .rt{font-weight:600;font-size:13.5px;color:var(--ac);margin-bottom:5px}
+
+hr.sep{border:none;border-top:1px solid var(--line);margin:44px 0}
+
+@media(max-width:1080px){
+  nav{display:none}
+  main{padding:28px 22px 80px;border:none}
+  .grid2,.grid3{grid-template-columns:1fr}
+}
+@media print{nav{display:none}main{padding:0}.card,figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav>
+  <div class="nt">目录</div>
+  <a href="#s1">1. 产品概述</a>
+  <a href="#s2">2. 产品亮点</a>
+  <a href="#s3">3. 角色与权限</a>
+  <a href="#s4">4. 积分体系总规则</a>
+  <a href="#s5">5. 功能需求</a>
+  <a href="#sub51" class="sub">5.1 家庭与成员</a>
+  <a href="#sub52" class="sub">5.2 任务体系</a>
+  <a href="#sub53" class="sub">5.3 积分账本</a>
+  <a href="#sub54" class="sub">5.4 惩罚机制</a>
+  <a href="#sub55" class="sub">5.5 积分商城</a>
+  <a href="#sub56" class="sub">5.6 排行榜</a>
+  <a href="#sub57" class="sub">5.7 成长体系</a>
+  <a href="#sub58" class="sub">5.8 AI 育儿教练</a>
+  <a href="#sub59" class="sub">5.9 客厅大屏</a>
+  <a href="#sub5a" class="sub">5.10 通知体系</a>
+  <a href="#sub5b" class="sub">5.11 孩子端分龄</a>
+  <a href="#sub5c" class="sub">5.12 账本导出</a>
+  <a href="#s6">6. 关键流程</a>
+  <a href="#s7">7. 信息架构</a>
+  <a href="#s8">8. 数据模型</a>
+  <a href="#s9">9. 多租户架构</a>
+  <a href="#s10">10. 非功能需求</a>
+  <a href="#s11">11. 版本规划</a>
+  <a href="#s12">12. 待确认问题</a>
+  <a href="#s13">13. 附：积分规则样例</a>
+</nav>
+
+<main>
+
+<div class="hero">
+  <div class="kicker">PRODUCT REQUIREMENTS DOCUMENT</div>
+  <h1>积分任务管理 · 产品需求文档</h1>
+  <p class="lead">面向家庭的积分激励与行为养成系统。通过「任务 — 积分 — 商城 — 荣誉」的正向循环，配合公开可查的惩罚账本与 AI 辅助的育儿决策，把家庭教育从"口头约定"变成"可视、可查、可复盘的家庭共识系统"。</p>
+  <div class="meta">
+    <span>版本 v1.1</span>
+    <span>2026-10-10</span>
+    <span>形态：H5 + App + 客厅大屏</span>
+    <span>范围：单家庭自用，多租户架构预留</span>
+    <span>状态：待评审</span>
+  </div>
+</div>
+
+<!-- ══════════════════ 1 ══════════════════ -->
+<h2 id="s1"><span class="no">CHAPTER 01</span>1. 产品概述</h2>
+
+<h3>1.1 一句话定位</h3>
+<p>一个<strong>可信的家庭积分账本</strong>：孩子做的每一件小事都有迹可循，家长说的每一句奖惩都有据可查，全家人（和孩子一起）在客厅大屏上共同看见这个家庭正在变好的样子。</p>
+
+<h3>1.2 问题陈述</h3>
+<p>当前大多数家庭在激励孩子时面临三个结构性痛点，本产品逐一对应解决：</p>
+
+<figure>
+<svg viewBox="0 0 680 210" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>积分任务管理核心业务闭环</title>
+<desc>家长设定任务与奖励，孩子完成并提交，家长审核入账，积分用于兑换奖励并核销，数据反哺成长体系。</desc>
+<defs>
+<marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+
+<rect x="40" y="52" width="130" height="60" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="105" y="74" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="14" font-weight="500" fill="#085041">家长设定</text>
+<text x="105" y="94" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="12" fill="#0F6E56">任务 / 奖励 / 规则</text>
+
+<rect x="197" y="52" width="130" height="60" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="262" y="74" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="14" font-weight="500" fill="#085041">孩子提交</text>
+<text x="262" y="94" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="12" fill="#0F6E56">完成记录 + 举证</text>
+
+<rect x="353" y="52" width="130" height="60" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="418" y="74" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="14" font-weight="500" fill="#085041">家长审核</text>
+<text x="418" y="94" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="12" fill="#0F6E56">通过即入账 不可删</text>
+
+<rect x="510" y="52" width="130" height="60" rx="10" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="575" y="74" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="14" font-weight="500" fill="#633806">兑换与存储</text>
+<text x="575" y="94" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="12" fill="#854F0B">时段 / 冻结 / 利率</text>
+
+<path d="M172 82H193" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar1)"/>
+<path d="M329 82H349" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar1)"/>
+<path d="M485 82H506" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar1)"/>
+
+<path d="M575 116V152Q575 162 565 162H115Q105 162 105 152V116" fill="none" stroke="#888780" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ar1)"/>
+<text x="340" y="150" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="12" fill="#5F5E5A">数据沉淀 → 等级 / 成就墙 / 存钱罐 / 榜单 / AI 周报 → 反哺新任务</text>
+</svg>
+<figcaption>图 1 · 核心业务闭环</figcaption>
+</figure>
+<table>
+<thead><tr><th style="width:26%">痛点</th><th>现状描述</th><th style="width:30%">本产品解法</th></tr></thead>
+<tbody>
+<tr><td>承诺无凭据</td><td>家长随口承诺"写完作业给你 10 分"，孩子记不清，家长也记不清，兑现时产生信任裂缝。</td><td>任务与积分全部系统化记录，逐笔有据、不可删除、可导出账本。</td></tr>
+<tr><td>奖惩不透明</td><td>"今天怎么扣了 20 分？"——扣分没有原因说明，孩子只能接受，容易积怨。</td><td>惩罚规则库 + 强制填写原因 + 全员公开榜单，扣分逻辑前置可预期。</td></tr>
+<tr><td>激励不持续</td><td>新鲜感过后积分只涨不花，攒到几万也兑换不到东西，激励彻底失效。</td><td>积分商城三类奖励 + 储蓄目标 + 等级成就，把"远方的大奖"拆成"下周够得着的小奖"。</td></tr>
+</tbody>
+</table>
+
+<h3>1.3 目标用户与场景</h3>
+<table>
+<thead><tr><th style="width:14%">角色</th><th style="width:30%">典型画像</th><th>核心诉求</th></tr></thead>
+<tbody>
+<tr><td>家长（管理员）</td><td>30–45 岁，2–3 个孩子的父母或祖辈，家庭中负责"记账"的那个人</td><td>省心：任务和奖惩不必反复口头交代；放心：数据在 App 里，随时可查可回溯；有据：跟孩子（甚至另一半）讨论问题时能拿出记录。</td></tr>
+<tr><td>孩子</td><td>4–18 岁（多年龄段共存），对"被认可"极度敏感，讨厌被冤枉</td><td>目标感：知道攒积分能换什么；掌控感：知道自己为什么得分、为什么被扣；成就感：能在大屏上看到自己的名字和进步。</td></tr>
+</tbody>
+</table>
+
+<blockquote>
+<p><strong>核心场景：</strong>晚饭后，全家在客厅，大屏显示本周积分榜和"今日之星"。小明发现自己的"每日阅读20分钟"连续 5 天未完成导致扣分，妈妈在手机上点开记录给他看截图，小明说"那我今天补上"，然后自己提交并附上读书照片，爸爸审核通过，积分和连续天数同时+1——大屏上小明的火焰图标重新点亮。</p>
+</blockquote>
+
+<h3>1.4 产品目标与成功指标</h3>
+<table>
+<thead><tr><th style="width:22%">目标</th><th style="width:38%">指标</th><th>目标值</th></tr></thead>
+<tbody>
+<tr><td>孩子愿意主动完成任务</td><td>周活跃孩子占比（周内至少提交 3 次任务的孩子 / 全部孩子）</td><td>≥ 80%</td></tr>
+<tr><td>积分体系真正运转</td><td>月度积分消耗率（兑换消耗额 / 月度获得额）</td><td>30%–60%（过低=攒着不用，过高=发放过猛）</td></tr>
+<tr><td>家长低维护</td><td>家长日均操作时长（记分 + 审核 + 上架）</td><td>≤ 5 分钟</td></tr>
+<tr><td>审核不成为瓶颈</td><td>任务提交到审核完成的中位时长</td><td>&lt; 12 小时</td></tr>
+<tr><td>奖惩无争议</td><td>积分申诉率（申诉数 / 扣分笔数）</td><td>&lt; 5%</td></tr>
+</tbody>
+</table>
+
+<!-- ══════════════════ 2 ══════════════════ -->
+<h2 id="s2"><span class="no">CHAPTER 02</span>2. 产品亮点</h2>
+
+<p>以下 11 项是本产品区别于"普通记账 App"和"普通打卡工具"的核心差异点，按优先级排序。</p>
+
+<div class="grid2">
+<div class="box"><div class="bt">1 · 不可删除的公开账本 <span class="tag t-new">公信力基石</span></div><p>积分流水只增不减、不可删除，误操作只能做"冲正"（生成一条反向记录，原记录保留并标记作废）。孩子对每一笔分数都能追根溯源，这是整个激励体系能被孩子真正接受的前提。</p></div>
+<div class="box"><div class="bt">2 · 客厅大屏 <span class="tag t-new">最强差异点</span></div><p>把手机里的小账本搬上电视。只读、无需登录、扫码即连。全家共同可见的公开看板，其约束力远强于手机私密的排行榜——孩子会主动在意自己的名字出现在屏幕上。</p></div>
+<div class="box"><div class="bt">3 · AI 育儿教练 <span class="tag t-new">智能化</span></div><p>每周自动生成家庭数据报告 + 3 条针对性任务建议，家长一键"采纳"即进入待审核队列。从"家长凭感觉设计任务"升级为"基于真实积分行为数据推荐任务"。</p></div>
+<div class="box"><div class="bt">4 · 三类奖励履约模式</div><p>实物型（家长核销）、特权型（自动生成凭证）、即时型（下单即完成），由上架时家长指定。同一个商城覆盖"买乐高"和"免除一次惩罚"两类完全不同的需求。</p></div>
+<div class="box"><div class="bt">5 · 惩罚规则库</div><p>家长预先建立扣分规则（如"作业未按时完成 −5 分"），触发时一键扣分而非临时口头判定。规则前置 = 预期可管理 = 减少亲子对抗。</p></div>
+<div class="box"><div class="bt">6 · 允许负分透支</div><p>余额可为负。下周攒回来了自动补平。这一设计把"积分"从"必须珍惜的资产"变成"可以欠账的账本"，训练孩子的延迟满足与自我约束能力——同时避免"扣到 0 分就扣不动了"的规则死角。</p></div>
+<div class="box"><div class="bt">7 · 积分银行：活期与定期 <span class="tag t-new">亮点模块</span></div><p>引入活期 / 定期双轨存储，家长可按档位设置利率。定期到期自动发放利息并写入账本，提前支取则利息作废——用"延迟满足有回报、破坏承诺有代价"的生活常识，替代空泛的说教。</p></div>
+<div class="box"><div class="bt">8 · 多年龄段自适应儿童端</div></p><p>4–8 岁极简图标语音版 / 8–12 岁图文完整版 / 12–18 岁隐私自主版，同一账号按年龄自动切换 UI 复杂度与功能权限。</p></div>
+<div class="box"><div class="bt">9 · 孩子间积分赠送</div><p>孩子可自主向兄弟姐妹赠送积分（需家长审核）。在竞争之外引入协作与分享，避免多子女家庭"赢家通吃"导致的落败者挫败感。</p></div>
+<div class="box"><div class="bt">10 · 商城时段与冻结机制</div><p>兑换限特定时段（把消费变成家庭仪式，如晚饭后全家一起挑），并支持一键冻结商城作为惩罚——冻结的是"花"的能力而非"挣"的能力，既保留孩子的劳动成果不被否定，又切断即时满足。</p></div>
+<div class="box"><div class="bt">11 · 多租户架构预留</div><p>数据模型从第一天起就以 <code>tenant_id</code> 为最顶层隔离键。当前单家庭使用，未来若产品化，多租户 SaaS 迁移成本极低，架构不返工。</p></div>
+</div>
+
+<!-- ══════════════════ 3 ══════════════════ -->
+<h2 id="s3"><span class="no">CHAPTER 03</span>3. 角色与权限</h2>
+
+<h3>3.1 角色定义</h3>
+<table>
+<thead><tr><th style="width:14%">角色</th><th style="width:22%">身份</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>管理员</td><td>家庭首位创建者</td><td>唯一一个。拥有家庭设置的完全控制权。首期不与普通家长做权限区分（见 §12 待确认 Q3）。</td></tr>
+<tr><td>家长</td><td>管理员邀请加入</td><td>可自定义多组：爸爸、妈妈、爷爷、奶奶、外公外婆，或任意自定义名称与关系。支持 2 人以上，无数量上限。</td></tr>
+<tr><td>孩子</td><td>管理员创建</td><td>可设名称、头像、出生年份（用于自动分龄切换儿童端）、初始积分。数量无上限。</td></tr>
+<tr><td>访客</td><td>大屏访问者</td><td>客厅电视通过 6 位配对码进入，只读，不可交互，无需账号。</td></tr>
+</tbody>
+</table>
+
+<h3>3.2 权限矩阵</h3>
+<table>
+<thead><tr><th style="width:34%">能力</th><th style="width:16%">管理员</th><th style="width:16%">家长</th><th style="width:16%">孩子</th><th style="width:18%">访客（大屏）</th></tr></thead>
+<tbody>
+<tr><td>查看积分总榜 / 周月榜</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>查看个人积分明细</td><td>✓ 全部</td><td>✓ 全部</td><td>✓ 仅自己</td><td>—</td></tr>
+<tr><td>创建 / 编辑 / 停用任务</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
+<tr><td>提交任务完成记录</td><td>✓ 代录</td><td>✓ 代录</td><td>✓ 自主</td><td>—</td></tr>
+<tr><td>审核任务提交</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
+<tr><td>添加惩罚扣分记录</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
+<tr><td>使用预建扣分规则一键扣分</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
+<tr><td>处理扣分申诉</td><td>✓</td><td>✓</td><td>✓ 发起</td><td>—</td></tr>
+<tr><td>积分商城：上架 / 下架奖励</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
+<tr><td>积分商城：兑换奖励</td><td>✓ 代兑</td><td>✓ 代兑</td><td>✓ 自主</td><td>—</td></tr>
+<tr><td>核销实物型奖励（确认交付）</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
+<tr><td>向其他孩子赠送积分</td><td>✓</td><td>✓ 代赠</td><td>✓ 需审核</td><td>—</td></tr>
+<tr><td>成员增删 / 角色变更</td><td>✓</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>家庭设置 / 备份 / 导出账本</td><td>✓</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody>
+</table>
+
+<div class="rule">
+<div class="rt">设计原则：所有家长同等权限</div>
+<p>多个家长之间不做权限分级。家庭内部的"谁说了算"是现实问题，不应由软件来裁定；让每个家长都能记分、都能上架，才能覆盖"爷爷奶奶带娃"这类真实场景。</p>
+</div>
+
+<h3>3.3 登录与身份</h3>
+<ul>
+<li><strong>微信授权登录（主）</strong>：家长与孩子均可用微信一键登录，无需记密码。</li>
+<li><strong>账号密码（辅）</strong>：用于电视盒子、平板等非微信设备；管理员可重置子账号密码。</li>
+<li><strong>家庭加入码</strong>：新建家庭时生成 6 位邀请码，其他家长输入即可加入对应家庭。</li>
+<li><strong>大屏配对码</strong>：电视端输入 6 位码进入只读看板，有效期 24 小时。</li>
+<li><strong>登录设备管理</strong>：管理员可查看全家庭在线设备并远程下线（防孩子借用家长手机修改数据）。</li>
+</ul>
+
+<!-- ══════════════════ 4 ══════════════════ -->
+<h2 id="s4"><span class="no">CHAPTER 04</span>4. 积分体系总规则</h2>
+
+<p>以下 8 条是全局性的积分规则，是所有功能设计的共同约束。</p>
+
+<div class="rule">
+<div class="rt">规则 1 · 永久有效</div>
+<p>积分一旦获得永久有效，不设过期、不清零。仅可通过<strong>消耗</strong>（兑换、赠送）或<strong>冲正</strong>（作废错误记录）减少。避免引入"积分突然消失"的规则复杂度与争议。</p>
+</div>
+<div class="rule">
+<div class="rt">规则 2 · 允许负分透支</div>
+<p>孩子积分余额下限为负数（建议系统硬下限 −9999）。扣分可超过当前余额，形成"欠分"，后续赚分自动补平。榜单排名以<strong>余额</strong>为准（可为负），而非"累计获得量"，保证扣分具有真实约束力。</p>
+</div>
+<div class="rule">
+<div class="rt">规则 3 · 账本不可删除，只可冲正</div>
+<p>任何积分记录（加分、扣分、兑换、赠送、冲正）一经生成即不可删除、不可编辑。发现错误时，新建一条方向相反的<strong>冲正记录</strong>，原记录保留并标记为"已作废"，冲正原因必填。全流程留痕。</p>
+</div>
+<div class="rule">
+<div class="rt">规则 4 · 奖惩全局公开</div>
+<p>加分与扣分均对全体家庭成员可见，并计入所有榜单。扣分不做"家内内部处理"。设计取舍：公开会带来一定的心理压力，但对多子女家庭而言，公开透明远比"父母私下记小账"更能建立规则意识。</p>
+</div>
+<div class="rule">
+<div class="rt">规则 5 · 全部人工审核</div>
+<p>任何积分入账（任务完成、家长奖励、积分赠送）必须经家长审核通过。审核拒绝时必须填写驳回理由，孩子端可见。</p>
+</div>
+<div class="rule">
+<div class="rt">规则 6 · 提交必有举证</div>
+<p>孩子提交任务完成记录时，文字说明与图片举证<strong>至少填写一项</strong>。图片仅家庭内部成员与大屏可见，不对外。</p>
+</div>
+<div class="rule">
+<div class="rt">规则 7 · 账本完全可导出</div>
+<p>管理员可导出全量积分流水（CSV / Excel），字段含时间、孩子、家长操作人、类型、金额、事由、原始凭证图。数据完全归家庭所有，不做平台锁定。</p>
+</div>
+<div class="rule">
+<div class="rt">规则 8 · 记录携带操作人</div>
+<p>每一条积分记录都存储"操作人"（哪位家长执行、是谁提交的）。家长代孩子录入时标记为"代录"并在明细中可见——保持对孩子的诚实，避免"系统显示的分数我都不知道哪来的"。</p>
+</div>
+<div class="rule">
+<div class="rt">规则 9 · 兑换受时段与冻结双重约束</div>
+<p>兑换操作必须在家长设定的<strong>允许时段</strong>内进行，且<strong>商城未处于冻结状态</strong>。二者为服务端强制校验项，孩子端与家长端（含代兑）均不可绕过。冻结期与时段限制仅约束"消费"，不约束"赚取"、不冻结待核销订单。</p>
+</div>
+<div class="rule">
+<div class="rt">规则 10 · 存储与利息独立记账</div>
+<p>积分可划转至活期或定期存储。定期到期利息以"利息收入"类型写入账本并转为活期余额，<strong>独立记为一条新增积分变动</strong>，而非静默加值。利息设定上限（建议 ≤ 30%）以防积分通胀。定期提前支取则利息作废、本金退回活期。</p>
+</div>
+<div class="rule">
+<div class="rt">规则 11 · 已上架商品改价不追溯</div>
+<p>家长可修改已上架奖励的兑换积分，但<strong>已生成的兑换订单按下单时的价格快照执行</strong>，不补差价、不退差价。同一奖励调高积分需二次确认并通知孩子，保障规则的可预期性。</p>
+</div>
+
+<h3>4.1 积分变动类型总表</h3>
+<table>
+<thead><tr><th style="width:16%">类型</th><th style="width:14%">方向</th><th style="width:16%">触发方</th><th style="width:12%">需审核</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>任务完成</td><td style="color:var(--ac)">+</td><td>孩子提交</td><td>是</td><td>周期任务每日可提交一次；单次特殊任务全周期仅一次</td></tr>
+<tr><td>家长奖励</td><td style="color:var(--ac)">+</td><td>家长</td><td>否</td><td>临时表扬，不关联任务</td></tr>
+<tr><td>惩罚扣分</td><td style="color:var(--red)">−</td><td>家长</td><td>否</td><td>来自规则库或手动录入，必填原因</td></tr>
+<tr><td>商城兑换</td><td style="color:var(--red)">−</td><td>孩子 / 家长代兑</td><td>否（实时）</td><td>余额不足时允许透支至负分；受时段与冻结约束</td></tr>
+<tr><td>积分赠送</td><td>双向</td><td>孩子发起</td><td>是</td><td>孩子间转移，需家长审核</td></tr>
+<tr><td>存储划转</td><td>±（转入/转出）</td><td>孩子</td><td>否</td><td>在可用余额与定期账户间划转，总量不变</td></tr>
+<tr><td>利息收入</td><td style="color:var(--ac)">+</td><td>系统（到期）</td><td>否</td><td>定期到期自动发放，独立记账并转入活期；提前支取则不发放</td></tr>
+<tr><td>冲正</td><td>反向</td><td>家长</td><td>否</td><td>修正错误记录，原记录转为作废态</td></tr>
+<tr><td>AI 采纳加成</td><td style="color:var(--ac)">+</td><td>系统</td><td>否</td><td>可选：采纳 AI 任务建议时给采纳家长记一笔正反馈（见 §12 Q6）</td></tr>
+</tbody>
+</table>
+
+<!-- ══════════════════ 5 ══════════════════ -->
+<h2 id="s5"><span class="no">CHAPTER 05</span>5. 功能需求详述</h2>
+<p>优先级说明：<span class="tag t-p0">P0</span> MVP 必须有 · <span class="tag t-p1">P1</span> 首个增强版本 · <span class="tag t-p2">P2</span> 后续迭代 · <span class="tag t-new">建议补充</span> 本文档在需求沟通过程中主动新增的建议项。</p>
+
+<h3 id="sub51">5.1 家庭与成员管理 <span class="tag t-p0">P0</span></h3>
+<table>
+<thead><tr><th style="width:22%">功能</th><th>需求描述</th><th style="width:11%">优先级</th></tr></thead>
+<tbody>
+<tr><td>家庭创建</td><td>首位注册用户创建家庭，自动成为管理员，生成 6 位家庭邀请码</td><td><span class="tag t-p0">P0</span></td></tr>
+<tr><td>家长成员管理</td><td>添加/编辑/删除家长，自定义<strong>名称</strong>（爸爸、妈妈、爷爷、奶奶、外公…任意填写）与<strong>关系标签</strong>；设置<strong>头像</strong>（内置卡通头像选择器 + 自定义上传）；设置<strong>口头禅/鼓励语</strong>（可选，大屏展示用）</td><td><span class="tag t-p0">P0</span></td></tr>
+<tr><td>孩子成员管理</td><td>添加/编辑/删除孩子，设置名称、头像、<strong>出生年份</strong>（决定儿童端 UI 分档）、初始积分、所属分组（如"小学生组""初中组"，用于分类榜）</td><td><span class="tag t-p0">P0</span></td></tr>
+<tr><td>代操作模式</td><td>家长可在自己的账号下"切换身份"代某个孩子操作孩子端（提交任务、兑换奖励），系统全程记录为"家长代录"并在明细中标注</td><td><span class="tag t-p0">P0</span></td></tr>
+<tr><td>家庭设置</td><td>家庭名称、家庭简介、积分单位名称（默认"分"，可改为"星星""金币"）、每周结算日、时区</td><td><span class="tag t-p1">P1</span></td></tr>
+<tr><td>设备管理</td><td>查看家庭在线设备列表，支持远程下线</td><td><span class="tag t-p1">P1</span></td></tr>
+<tr><td>数据备份/恢复</td><td>管理员可导出全量数据快照（含图片凭证），可从快照恢复</td><td><span class="tag t-p1">P1</span></td></tr>
+</tbody>
+</table>
+
+<h3 id="sub52">5.2 任务体系 <span class="tag t-p0">P0</span></h3>
+<table>
+<thead><tr><th style="width:20%">功能</th><th>需求描述</th><th style="width:11%">优先级</th></tr></thead>
+<tbody>
+<tr><td>日常任务（周期型）</td><td>按<strong>日 / 周 / 月</strong>为周期重复；可设置每周固定完成日（如"每周三练琴"）；分值可按难度分档；失败可选择<strong>不扣分</strong>或<strong>扣N 分</strong>两种策略</td><td><span class="tag t-p0">P0</span></td></tr>
+<tr><td>单次特殊任务</td><td>一次性任务，可设置有效期与截止日；用于"期中考进步奖励""一次特定的努力"等非常规事件</td><td><span class="tag t-p0">P0</span></td></tr>
+<tr><td>任务字段</td><td>名称、详细描述与要求、图标、分值、周期、任务分类（家务/学习/运动/礼貌/习惯）、有效期、扣分策略、是否允许补做、举证要求强度（免举证/文字/图文必填）</td><td><span class="tag t-p0">P0</span></td></tr>
+<tr><td>任务模板库</td><td>内置常见任务模板（浇花、练琴 20 分钟、整理书包、按时睡觉…），一键创建后微调，降低家长设置成本</td><td><span class="tag t-p1">P1</span></td></tr>
+<tr><td>连续打卡 Streak</td><td>对周期任务记录连续完成天数，以"火焰"形态展示；中断后归零；可设置连续达标额外奖励分（如连续 7 天 +20 分，可自动生成加成任务）</td><td><span class="tag t-p1">P1</span></td></tr>
+<tr><td>任务日历视图</td><td>月历视图展示每日待完成任务与完成状态，一目了然缺口</td><td><span class="tag t-p1">P1</span></td></tr>
+<tr><td>任务额度控制</td><td><span class="tag t-new">建议补充</span> 可为任务设置"每周最多计分 N 次"，防止孩子拆分任务刷分</td><td><span class="tag t-p2">P2</span></td></tr>
+<tr><td>积分发放预算</td><td><span class="tag t-new">建议补充</span> 家长可设置每月家庭积分总发放预算上限，超出时提交提醒但不阻断，避免积分通胀</td><td><span class="tag t-p2">P2</span></td></tr>
+</tbody>
+</table>
+
+<h3 id="sub53">5.3 积分账本与明细 <span class="tag t-p0">P0</span></h3>
+<table>
+<thead><tr><th style="width:20%">功能</th><th>需求描述</th><th style="width:11%">优先级</th></tr></thead>
+<tbody>
+<tr><td>孩子积分明细</td><td>按时间倒序展示每一笔变动：日期、类型图标、分值（+/-着色）、事由、来源任务、操作人、状态（正常/已作废）、举证图片缩略图；支持按类型与时间筛选</td><td><span class="tag t-p0">P0</span></td></tr>
+<tr><td>余额实时计算</td><td>当前余额、累计获得、累计消耗、累计扣分四个数字同屏展示</td><td><span class="tag t-p0">P0</span></td></tr>
+<tr><td>冲正操作</td><td>对任意记录发起冲正：选择原记录 → 填写冲正原因 → 生成反向记录 → 原记录置灰标记"已作废"；双向关联可点击跳转</td><td><span class="tag t-p0">P0</span></td></tr>
+<tr><td>账本导出</td><td>管理员导出 CSV / Excel 全量流水，含操作人、事由、举证图片链接</td><td><span class="tag t-p0">P0</span></td></tr>
+<tr><td>积分变动解释</td><td><span class="tag t-new">建议补充</span> 面向孩子的"这笔分数是怎么来的"图解说明，把一次扣分拆解为规则匹配过程，降低对抗情绪</td><td><span class="tag t-p2">P2</span></td></tr>
+</tbody>
+</table>
+
+<h3 id="sub54">5.4 惩罚机制 <span class="tag t-p0">P0</span></h3>
+
+<h4>5.4.1 扣分规则库</h4>
+<p>家长预先建立惩罚规则，避免"临场随口扣分"。规则字段：规则名称、适用对象（指定孩子/全孩子）、扣分值、<strong>默认原因文案</strong>、分类、需要举证图片、<strong>附带动作</strong>（仅扣分 / 扣分并冻结商城）、<strong>冻结时长</strong>、是否启用、是否允许孩子申诉。</p>
+<div class="rule">
+<div class="rt">一键扣分</div>
+<p>家长在孩子端或家长端点击规则 → 选择孩子 → 一键扣分 → 记录自动写入账本并全局公示，同时推送通知给孩子与全体家长。耗时 <strong>3 秒内</strong>，这是"家长低维护"指标的关键路径。若该规则配置了"同时冻结商城"，则在扣分后自动执行冻结（详见 5.5.4），一并推送通知，<strong>孩子仍可继续赚分，仅暂停消费</strong>。</p>
+</div>
+
+<h4>5.4.2 手动录入惩罚</h4>
+<p>适用于一次性、未预建规则的事件。<strong>强制填写</strong>：发生对象、扣分值、原因分类（可自定义文案）、详细说明、举证图片（建议必填）。无原因说明的扣分提交将被系统拦截。</p>
+
+<h4>5.4.3 申诉通道 <span class="tag t-new">建议补充</span></h4>
+<table>
+<thead><tr><th style="width:22%">环节</th><th>规则</th></tr></thead>
+<tbody>
+<tr><td>发起</td><td>孩子对任意扣分记录可在 48 小时内发起申诉，附说明与图片</td></tr>
+<tr><td>处理</td><td>家长必须处理（通过申诉 / 维持原判 / 部分抵扣），维持原判需二次确认</td></tr>
+<tr><td>结果</td><td>申诉通过则自动生成冲正记录并推送；全程申诉记录公开可见（申诉本身不扣分）</td></tr>
+<tr><td>防滥用</td><td>同一记录仅可申诉 1 次；恶意申诉可由管理员关闭申诉开关</td></tr>
+</tbody>
+</table>
+<blockquote><p><strong>为什么建议加申诉：</strong>你选择了"扣分全员公开"。公开 + 无申诉 = 压力；公开 + 有申诉 = 规则。孩子会知道"我可以不同意，但要先讲道理"——这本身就是有价值的行为训练。</p></blockquote>
+
+<h3 id="sub55">5.5 积分商城 <span class="tag t-p0">P0</span></h3>
+<p>家长上架奖励 → 孩子用积分兑换 → 按奖励类型走不同履约流程。</p>
+
+<h4>5.5.1 奖励类型与履约流程</h4>
+<figure>
+<svg viewBox="0 0 680 216" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>积分商城三类奖励履约流程</title>
+<desc>实物型需家长核销，特权型自动生成凭证，即时型下单即完成。</desc>
+<defs>
+<marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<text x="340" y="30" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#57534E">孩子点击「兑换」 — 积分实时扣除 — 按上架时家长指定的类型进入对应履约流</text>
+
+<rect x="40" y="56" width="180" height="126" rx="11" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="130" y="80" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="14" font-weight="500" fill="#085041">实物型</text>
+<text x="130" y="106" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="12.5" fill="#0F6E56">下单 → 待核销</text>
+<text x="130" y="132" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="12.5" fill="#0F6E56">家长采购并交付</text>
+<text x="130" y="158" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="12.5" fill="#0F6E56">家长点「已交付」核销</text>
+
+<rect x="250" y="56" width="180" height="126" rx="11" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="340" y="80" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="14" font-weight="500" fill="#0C447C">特权 / 时长型</text>
+<text x="340" y="106" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="12.5" fill="#185FA5">下单 → 自动生成凭证</text>
+<text x="340" y="132" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="12.5" fill="#185FA5">含额度与有效期</text>
+<text x="340" y="158" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="12.5" fill="#185FA5">家长标记「已使用」</text>
+
+<rect x="460" y="56" width="180" height="126" rx="11" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="550" y="80" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="14" font-weight="500" fill="#633806">即时完成型</text>
+<text x="550" y="106" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="12.5" fill="#854F0B">下单即交易完成</text>
+<text x="550" y="132" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="12.5" fill="#854F0B">无后续履约动作</text>
+<text x="550" y="158" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="12.5" fill="#854F0B">如：免除一次扣分</text>
+
+<path d="M130 182V200" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar2)"/>
+<path d="M340 182V200" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar2)"/>
+<path d="M550 182V200" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar2)"/>
+<text x="340" y="208" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#8B857F">统一写入积分账本，生成一条不可删除的兑换记录</text>
+</svg>
+<figcaption>图 2 · 三类奖励履约流程对比</figcaption>
+</figure>
+
+<h4>5.5.2 商城管理功能</h4>
+<table>
+<thead><tr><th style="width:20%">功能</th><th>需求描述</th><th style="width:11%">优先级</th></tr></thead>
+<tbody>
+<tr><td>奖励上架</td><td>名称、图片、所需积分、类型（实物/特权/即时）、库存或不限量、有效期、每人限兑次数、简介、使用条件（如"需提前一天兑换"）</td><td><span class="tag t-p0">P0</span></td></tr>
+<tr><td>已上架奖励编辑</td><td>支持修改名称、图片、<strong>兑换积分</strong>、类型、库存、有效期、简介、使用条件；<strong>已产生的兑换订单不受影响</strong>，详见 5.5.5</td><td><span class="tag t-p0">P0</span></td></tr>
+<tr><td>履约管理</td><td>待核销列表（实物型）、待使用凭证列表（特权型）、已核销历史；支持批量核销</td><td><span class="tag t-p0">P0</span></td></tr>
+<tr><td>热门榜/即将达成榜</td><td>展示兑换量最高与"还差 N 分即可兑换"的奖励，直观刺激攒分</td><td><span class="tag t-p1">P1</span></td></tr>
+<tr><td>兑换冷却期</td><td><span class="tag t-new">建议补充</span> 高价值奖励可设置"兑换后冷静期 N 小时"再核销，避免冲动兑换引发家长后悔</td><td><span class="tag t-p2">P2</span></td></tr>
+<tr><td>家庭会议模式</td><td><span class="tag t-new">建议补充</span> 将候选奖励做成清单，全家投票决定上架哪几个，把"买什么"变成家庭共同决策</td><td><span class="tag t-p2">P2</span></td></tr>
+</tbody>
+</table>
+
+<h4>5.5.3 兑换时段控制 <span class="tag t-p0">P0</span></h4>
+<p>家长可设置<strong>允许兑换的时间时段</strong>，仅在指定时段内孩子可发起兑换，其他时段商城只读。</p>
+<table>
+<thead><tr><th style="width:20%">配置项</th><th>需求描述</th></tr></thead>
+<tbody>
+<tr><td>时段开关</td><td>全局总开关。关闭时段限制时，任何时间均可兑换（家长可随时切换模式）</td></tr>
+<tr><td>时段类型</td><td>支持三种模式并存配置：<br>① <strong>每日固定时段</strong>（如 19:00–21:00）<br>② <strong>按星期几指定</strong>（如每周六 09:00–18:00）<br>③ <strong>自定义周期区间</strong>（如每月 1–10 日为"兑换窗口期"）</td></tr>
+<tr><td>时段粒度</td><td>最小可精确到 15 分钟；时段不可重叠，保存时校验并提示冲突</td></tr>
+<tr><td>多时段并存</td><td>可配置多个不同时段，命中任一即可兑换</td></tr>
+<tr><td>孩子端表现</td><td>时段外商城页面顶部显示"兑换将于明日 19:00 开放"的明确提示与倒计时，<strong>不隐藏商城</strong>——保留浏览与期待感，只禁用兑换按钮</td></tr>
+<tr><td>兑换按钮禁用态</td><td>按钮置灰 + 点击提示原因，禁止绕过（服务端同样校验时段，拒绝越权请求）</td></tr>
+<tr><td>临界与容错</td><td>提交瞬间以服务端时间为准判定；时段结束前 5 分钟提交的请求允许完成（防卡单）</td></tr>
+<tr><td>家长代兑</td><td>家长代孩子兑换<strong>同样受时段限制</strong>，不可绕过——否则时段规则形同虚设</td></tr>
+<tr><td>时段变更通知</td><td>时段调整后推送孩子，避免"为什么突然不能兑了"的困惑</td></tr>
+</tbody>
+</table>
+<div class="rule">
+<div class="rt">为什么设计成"禁用按钮"而非"隐藏商城"</div>
+<p>限制兑换的目的是<strong>让兑换成为一个家庭仪式</strong>（如晚饭后全家一起看商城、一起决定），而不是"惩罚孩子不能买东西"。隐藏商城会让孩子感到被剥夺；保留浏览、禁用购买，则把限制自然地解释为"我们家晚上才讨论这个"。同时这也是防止深夜冲动兑换、避免与家长事后因奖励过重而反悔的保护机制。</p>
+</div>
+
+<h4>5.5.4 商城冻结机制 <span class="tag t-p0">P0</span></h4>
+<p>冻结触发后，<strong>暂停一切积分兑换</strong>（含孩子自主兑换与家长代兑），但不影响既有的待核销订单、历史记录、积分余额计算、任务提交流程。</p>
+<table>
+<thead><tr><th style="width:18%">触发方式</th><th>需求描述</th></tr></thead>
+<tbody>
+<tr><td>手动触发</td><td>家长端一键冻结/解冻。需选择：冻结范围（<strong>全家庭</strong> / 指定单个孩子）、时长（永久 / 指定到期日 / N 小时）、冻结原因说明</td></tr>
+<tr><td>惩罚规则触发</td><td>扣分规则库中每条规则可配置附带动作：<strong>仅扣分 / 同时冻结商城 / 扣分并冻结</strong>。一键触发惩罚时按规则配置自动执行</td></tr>
+<tr><td>自动触发</td><td><span class="tag t-new">建议补充</span> 家长可配置条件自动冻结，如"某孩子在 N 天内扣分累计超过 M 分自动冻结""周/月榜垫底自动冻结至次日"。用于培养长期自我约束</td></tr>
+</tbody>
+</table>
+
+<h4>冻结期内的行为规则</h4>
+<div class="grid2">
+<div class="box">
+<div class="bt">被冻结时</div>
+<p>商城<strong>只读可见</strong>（可浏览、可查看积分、可见奖励详情），兑换按钮禁用并展示冻结说明与解冻时间</p>
+<p>已生成的<strong>待核销订单正常履约</strong>，不因冻结而失效</p>
+<p>孩子<strong>仍可赚分</strong>：任务提交、审核入账照常，冻结的是"花"的能力而非"挣"的能力</p>
+</div>
+<div class="box">
+<div class="bt">冻结期结束</div>
+<p>自动解冻并推送通知；家长也可提前手动解冻</p>
+<p>若家庭级冻结期间有多个孩子到期，统家庭维度计算</p>
+<p>解冻不追溯：冻结期间未能兑换的奖励<strong>不补差价、不延长有效期</strong></p>
+</div>
+</div>
+
+<div class="rule">
+<div class="rt">为什么"冻结"比"扣分"更适合某些惩罚</div>
+<p>扣分是<strong>惩罚已有的资产</strong>，冻结是<strong>暂停使用资产的权限</strong>。对"撒谎""屡次违约"这类问题，扣分可能引发"那我攒了这么久全没了"的对抗情绪，而冻结传达的是"你的钱还在，但暂时不给你花"——既保留了孩子的劳动成果不被否定，又切断了即时满足，效果往往比扣分更好，且更易被孩子接受。</p>
+</div>
+
+<h4>5.5.5 已上架奖励的编辑规则 <span class="tag t-p0">P0</span></h4>
+<p>奖励上架后，商品信息（尤其<strong>兑换积分</strong>）应可由家长随时修改，以适应成本变化与阶段性调整。</p>
+<table>
+<thead><tr><th style="width:20%">场景</th><th>处理规则</th></tr></thead>
+<tbody>
+<tr><td><strong>已兑换订单</strong></td><td><strong>完全不受影响。</strong>订单在创建时快照当时的兑换积分，后续修改不追溯、不补差价、不退差——这是账本不可变原则在订单侧的延伸</td></tr>
+<tr><td><strong>调低积分</strong></td><td>允许。修改后立即生效，孩子端下次进入商城即为新价格。系统检测到有孩子当前积分已足够兑换但价格被上调时，<strong>推送提示给家长</strong>（供其判断是否已买早买晚）</td></tr>
+<tr><td><strong>调高积分</strong></td><td>允许。为避免"眼看要够却被抬价"的背信感，同一奖励的积分<strong>只允许下调或不变；上调需二次确认</strong>，并推送孩子说明</td></tr>
+<tr><td>正在攒分的孩子</td><td><span class="tag t-new">建议补充</span> 若某孩子正为该奖励攒分，调价时二次确认弹窗明确提示"小明的『乐高套装』将从 500 分调整为 600 分"，家长确认后该奖励对学生显示调价标记，避免孩子觉得被针对</td></tr>
+<tr><td>存储机制联动</td><td>奖励所需积分若恰好等于某个储蓄目标金额，调价后目标进度条自动重算，进度不倒退</td></tr>
+<tr><td>限时折扣</td><td><span class="tag t-new">建议补充</span> 可设置折扣价与原价，折扣期间结束自动恢复原价，并在恢复前推送提醒，制造"现在最划算"的合理动机</td></tr>
+<tr><td>修改留痕</td><td>奖励变更写入审计日志：修改人、时间、原积分、新积分、原因</td></tr>
+</tbody>
+</table>
+<div class="rule">
+<div class="rt">关于"调高需二次确认"的设计取舍</div>
+<p>技术上调高积分毫无难度，但<strong>规则的可预期性是积分公信力的根基</strong>。孩子之所以愿意攒分，是因为相信"我攒到 500 分就能换"。价格无预警地上调，等于单方面修改了约定。因此本产品选择：上调可以，但必须显式确认并告知。这与账本不可删除、扣分必须填原因是同一套价值观的延伸。</p>
+</div>
+
+<h3 id="sub56">5.6 积分排行榜 <span class="tag t-p0">P0</span></h3>
+<table>
+<thead><tr><th style="width:18%">榜单类型</th><th>规则</th><th style="width:11%">优先级</th></tr></thead>
+<tbody>
+<tr><td>总榜</td><td>按<strong>当前余额</strong>排名（可为负分）。<strong>默认展示榜单</strong></td><td><span class="tag t-p0">P0</span></td></tr>
+<tr><td>周榜 / 月榜</td><td>按周期内<strong>净增分</strong>排名；周期结束后归档为历史榜</td><td><span class="tag t-p0">P0</span></td></tr>
+<tr><td>单任务排行榜</td><td>针对特定任务的完成次数/累计得分排名（如"背单词榜""跳绳榜"），支持任务维度自定义</td><td><span class="tag t-p0">P0</span></td></tr>
+<tr><td>分类榜</td><td>按任务分类排名（家务/学习/运动榜），引导孩子均衡发展而非专攻高分任务</td><td><span class="tag t-p0">P0</span></td></tr>
+<tr><td>榜单配置</td><td>管理后台可配置榜单类型、默认展示榜单、展示顺序、同分并列规则、平分时的名次处理</td><td><span class="tag t-p0">P0</span></td></tr>
+<tr><td>多维排行指标</td><td><span class="tag t-new">建议补充</span> 除积分外展示"任务完成率""赚分效率（分/次）""本周参与天数"，识别"靠一次大奖刷分"或"低分高效率"的不同孩子</td><td><span class="tag t-p1">P1</span></td></tr>
+<tr><td>进步榜</td><td><span class="tag t-new">建议补充</span> 按周环比增幅排名，给持续进步而非一直领先的孩子正反馈</td><td><span class="tag t-p1">P1</span></td></tr>
+</tbody>
+</table>
+
+<h3 id="sub57">5.7 成长体系 <span class="tag t-p0">P0</span> <span class="tag t-new">亮点模块</span></h3>
+
+<h4>5.7.1 成长等级</h4>
+<p>积分累计（<strong>不扣分、可长期留存</strong>）达到阈值自动升级，与可用余额解耦。等级命名为成长路径（如"初识之光→稳步前行→勤学之星→博学少年"），每级配图标与称号。大屏展示当前等级与进度条。</p>
+
+<h4>5.7.2 里程碑成就墙 <span class="tag t-p0">P0</span></h4>
+<p>事件触发的成就徽章墙，支持自定义成就类型与展示样式：</p>
+<div class="grid3">
+<div class="box"><div class="bt">累计类</div><p>累计获得 1000 分、单周净增 200 分、连续打卡 7/30 天</p></div>
+<div class="box"><div class="bt">品类类</div><p>家务类任务满分月、运动类任务连续 10 天</p></div>
+<div class="box"><div class="bt">社交类</div><p>首次赠送积分给兄弟姐妹、帮助他人登顶周榜</p></div>
+<div class="box"><div class="bt">兑换类</div><p>完成第一笔兑换、兑换全部上架奖励</p></div>
+<div class="box"><div class="bt">特殊类</div><p>扣分后单周净增回正、申诉成功的第一次</p></div>
+<div class="box"><div class="bt">家庭类</div><p>家庭全员连续活跃 7 天</p></div>
+</div>
+
+<h4>5.7.3 积分存储机制（活期 / 定期） <span class="tag t-p1">P1</span> <span class="tag t-new">亮点模块</span></h4>
+
+<p>引入类似银行"活期 / 定期"的<strong>双轨存储结构</strong>，训练孩子的延迟满足与储蓄规划意识。这是本产品区别于普通"数字攒分"的关键设计——<strong>积分只有被"存起来"而非"花出去"，才会形成长期行为习惯</strong>。</p>
+
+<figure>
+<svg viewBox="0 0 680 262" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>积分活期与定期存储结构</title>
+<desc>可用余额分为活期与定期两部分，定期按期限利率产生利息，到期自动转为活期。</desc>
+<defs>
+<marker id="ar5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+
+<rect x="40" y="36" width="600" height="54" rx="11" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+<text x="340" y="56" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="14" font-weight="500" fill="#2C2C2A">孩子总资产（可用余额 + 定期总额 + 储蓄总额）</text>
+<text x="340" y="76" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="12" fill="#5F5E5A">积分可持续累积，永不过期；下分三轨存储</text>
+
+<path d="M180 92V112" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar5)"/>
+<path d="M500 92V112" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar5)"/>
+
+<rect x="40" y="116" width="280" height="122" rx="11" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="180" y="140" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="14" font-weight="500" fill="#085041">活期</text>
+<text x="180" y="164" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="12.5" fill="#0F6E56">随时可取· 无需等待</text>
+<text x="180" y="188" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="12.5" fill="#0F6E56">利率：0%（默认）</text>
+<text x="180" y="212" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="12.5" fill="#0F6E56">用于日常零花与即期兑换</text>
+
+<rect x="360" y="116" width="280" height="122" rx="11" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="500" y="140" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="14" font-weight="500" fill="#0C447C">定期</text>
+<text x="500" y="164" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="12.5" fill="#185FA5">锁定 1–12 个月 · 家长设利率</text>
+<text x="500" y="188" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="12.5" fill="#185FA5">到期自动转活期 + 发放利息</text>
+<text x="500" y="212" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="12.5" fill="#185FA5">可绑定储蓄目标（存钱罐）</text>
+</svg>
+<figcaption>图 3 · 积分存储双轨结构</figcaption>
+</figure>
+
+<h4>5.7.3.1 活期存储</h4>
+<p>默认存储形式，积分随时可取出使用，不计利息。利率默认为 0%，家长可按需调整（建议保持 0 以突出定期的吸引力）。</p>
+
+<h4>5.7.3.2 定期存储与利率</h4>
+<table>
+<thead><tr><th style="width:20%">配置项</th><th>需求描述</th></tr></thead>
+<tbody>
+<tr><td>期限档位</td><td>家长自定义档位，如 1 / 3 / 6 / 12 个月；每个档位可独立设置利率</td></tr>
+<tr><td>利率设定</td><td><strong>按档位独立设置</strong>（如 3 个月期 6%，6 个月期 14%），体现"存得久利率高"的金融常识启蒙</td></tr>
+<tr><td>利率上下限</td><td><span class="tag t-new">建议补充</span> 系统设利率上限（建议 ≤ 30%），防止家长误设过高利率导致积分恶性通胀，破坏积分的劳动价值</td></tr>
+<tr><td>利息计算</td><td><code>利息 = 本金 × 利率 × 存期 ÷ 12</code>，到期一次性发放，取整策略由家长设定（向下取整 / 四舍五入）</td></tr>
+<tr><td>利息发放形式</td><td>到期时转为<strong>活期可用余额</strong>并写入账本（类型：利息收入），确保孩子能立即使用，强化正反馈</td></tr>
+<tr><td>提前支取</td><td>支持提前支取，<strong>利息作废</strong>（按 0 利息计算），本金全额退回活期。可设置"支取需家长确认"以形成教育约束</td></tr>
+<tr><td>到期提醒</td><td>到期前 3 天与到期当天推送孩子与家长，大屏可展示"XX 的定期即将到期"</td></tr>
+<tr><td>自动转存</td><td>到期后自动转回活期；若档位设置了"自动续存"，可选择自动滚入同等期限的定期</td></tr>
+<tr><td>定期上限</td><td><span class="tag t-new">建议补充</span> 可限制单个孩子同时持有的定期笔数（如 3 笔），避免资金过度锁定、丧失激励灵活性</td></tr>
+</tbody>
+</table>
+
+<div class="rule">
+<div class="rt">利息作为家长可控变量的产品意义</div>
+<p>利率由家长设定，本质上是<strong>把"延迟满足的回报率"做成了可视化、可调节的旋钮</strong>。家长可以把长期目标（如 12 个月期）设成高利率作为长期激励，把短期目标设成低利率引导及时兑现；也可以针对不同孩子的储蓄习惯差异化配置。此外，<strong>建议家长在设置界面明确说明"这是模拟的虚拟利息，不会产生真实 money"</strong>——避免低龄孩子误认为积分能生出现金，引发认知混乱。</p>
+</div>
+
+<h4>5.7.3.3 储蓄目标（许愿存钱罐）</h4>
+<p>储蓄目标作为<strong>定期存储的业务载体</strong>存在：创建目标时设定所需积分与目标期限，系统自动匹配对应定期档位；进度条实时反映已存进度。</p>
+<div class="rule">
+<div class="rt">核心公式</div>
+<p><code>可用余额 = 累计获得 − 累计消耗 − 累计扣分 − 已存入定期总额</code></p>
+<p><code>储蓄进度 = 已存入对应定期的积分 / 目标积分</code>　；　<code>总资产 = 可用余额 + 定期总额</code>，用于衡量激励体系健康度。</p>
+<p>目标达成后由家长确认并触发对应奖励的兑换或直接按家长设定的方式兑现（可为实物、特权或即时型）。</p>
+</div>
+
+<h4>5.7.3.4 存储相关的补充设计 <span class="tag t-new">建议补充</span></h4>
+<ul>
+<li><strong>利息可视化</strong>：大屏与孩子端展示"累计获得利息 X 分"，让延迟满足的回报可见。</li>
+<li><strong>存款利率对比卡</strong>：直观对比各期限档位"存入 500 分，6 个月后可得 XXX 分"，用数字说服孩子选择长期方案。</li>
+<li><strong>提前支取二次确认</strong>：弹出"提前支取将损失利息约 XX 分"，把代价明确摆在面前再确认。</li>
+<li><strong>存款历史与凭证</strong>：完整展示每一笔定期的存入、到期、支取记录，可导出。</li>
+<li><strong>利息来源标注</strong>：账本中利息收入明确标注"来自定期存款"，与任务奖励区分，避免孩子混淆积分来源的意义。</li>
+</ul>
+
+<h4>5.7.4 成长曲线与数据洞察 <span class="tag t-p1">P1</span></h4>
+<table>
+<thead><tr><th style="width:24%">图表</th><th>展示内容</th></tr></thead>
+<tbody>
+<tr><td>积分趋势曲线</td><td>按日/周/月粒度的净增分折线，多孩子叠加对比，标注异常波动点</td></tr>
+<tr><td>积分构成饼图</td><td>任务加分/家长奖励/扣分/兑换消耗 各占比，看清分数来源结构</td></tr>
+<tr><td>任务完成率热力图</td><td>按周×任务维度的完成情况，颜色深浅表示完成率，快速定位薄弱项</td></tr>
+<tr><td>收支平衡仪表</td><td>月度获得 vs 消耗对比，提示积分是否通胀或积压</td></tr>
+<tr><td>奖励兑换热力</td><td>哪些奖励最受欢迎、哪些奖励从未被兑换（提示家长调整或下架）</td></tr>
+<tr><td>家庭积分健康度</td><td>综合评分：发放合理性、消耗健康度、孩子参与均衡度</td></tr>
+</tbody>
+</table>
+
+<h3 id="sub58">5.8 AI 育儿教练 <span class="tag t-p1">P1</span> <span class="tag t-new">亮点模块</span></h3>
+
+<h4>5.8.1 每周自动家庭报告</h4>
+<p>每周固定时间（家长可配置，默认周日 20:00）自动生成并通过 App 推送 + 大屏展示摘要。</p>
+<table>
+<thead><tr><th style="width:20%">模块</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>本周概览</td><td>全员积分变化、任务提交数、通过率、扣分次数、兑换记录</td></tr>
+<tr><td>关键趋势解读</td><td>识别异常与趋势：如"小明的学习类任务完成率从 80% 降至 45%，集中在周三周四"（基于真实积分数据，非泛泛而谈）</td></tr>
+<tr><td>亮点肯定</td><td>自动识别本周进步最大的孩子与具体进步事件，供家长在晚餐时表扬</td></tr>
+<tr><td>风险提示</td><td>扣分频次异常、连续欠分、单类任务长期空缺等需要家长关注的情况</td></tr>
+<tr><td>任务建议（3 条）</td><td>针对性新任务建议，含任务名、分值建议、周期、理由（引用具体数据），可一键采纳或修改后采纳</td></tr>
+<tr><td>奖励建议</td><p>结合孩子当前储蓄目标与消费节奏，建议上架何种奖励</p></td></tr>
+</tbody>
+</table>
+<p><strong>AI 任务建议上线流程：</strong>AI 生成建议 → 家长端「采纳」或「编辑后采纳」→ 进入<strong>待审核任务池</strong> → 家长二次确认（可再次编辑分值/周期）→ 正式上线并推送给孩子。AI 永不可直接创建任务，必须经家长双次确认。</p>
+
+<h4>5.8.2 AI 设计约束</h4>
+<ul>
+<li>数据边界：仅使用本家庭数据，不跨家庭训练或共享，不使用任何外部儿童信息。</li>
+<li>输出边界：AI 只产出"建议"，任何涉及孩子实际得失的决策均由家长做出。</li>
+<li>语气边界：禁止评价孩子人格、能力、优劣；只描述行为与数据，禁止"你孩子比xx家孩子差"类对比。</li>
+<li>可解释性：每条建议必须标注其依据的具体数据项（可点击查看来源记录）。</li>
+<li>可关闭：家长可关闭 AI 报告与建议功能。</li>
+</ul>
+
+<h3 id="sub59">5.9 客厅大屏看板 <span class="tag t-p1">P1</span> <span class="tag t-new">核心差异点</span></h3>
+<p>投屏至客厅电视，扫码即连，<strong>只读、无需登录、无交互</strong>。核心目的：把家庭积分从"手机里的私密数据"变成"客厅里的公共共识"。</p>
+<table>
+<thead><tr><th style="width:22%">模块</th><th>内容与设计要点</th></tr></thead>
+<tbody>
+<tr><td>家庭总览头图</td><td>家庭名称、日期、实时时间、全体成员头像与余额横向排列，配色采用中国用户习惯的<strong>涨红跌绿</strong>（加分红、扣分绿）</td></tr>
+<tr><td>本周榜单</td><td>大字号排名 + 头像 + 余额 + 名次涨跌箭头（较上周 ↑↓），前三名有专属动效</td></tr>
+<tr><td>今日之星</td><p><span class="tag t-new">建议补充</span> 当日净增分最高的孩子，配一句鼓励语（大屏轮播展示），把"进步"具象化</p></td></tr>
+<tr><td>待办提醒区</td><p>今日未完成任务清单 + 待家长审核的提交数（有徽标提醒），把"该处理了"变成家庭共识</p></td></tr>
+<tr><td>成长曲线轮播</td><p>每 30–60 秒自动切换至下一个模块，循环展示；支持家长在手机端<strong>指定大屏当前展示内容</strong></p></td></tr>
+<tr><td>成就墙</td><p>新达成的成就徽章以动效庆祝方式展示，是全家最关注的正反馈时刻</p></td></tr>
+<tr><td>家庭留言板</td><p><span class="tag t-new">建议补充</span> 大屏可展示家人留言/合影轮播，增强家庭氛围（家长端编辑）</p></td></tr>
+</tbody>
+</table>
+<div class="rule">
+<div class="rt">为什么要做大屏</div>
+<p>手机排行榜是"私人的"，孩子会用"我爸妈偏心"来解释分数；客厅大屏是"公共的"，分数变成全家共同的事实。公开性带来的规则内化效果，是任何 App 内的排行榜都无法替代的——这也是本产品最重要的差异化投入。</p>
+</div>
+
+<h3 id="sub5a">5.10 通知体系 <span class="tag t-p0">P0</span></h3>
+<table>
+<thead><tr><th style="width:24%">场景</th><th>接收人</th><th style="width:16%">推送渠道</th></tr></thead>
+<tbody>
+<tr><td>任务待审核</td><td>全部家长</td><td>App 推送 + 徽标</td></tr>
+<tr><td>任务审核结果</td><td>提交者 + 全体家长</td><td>App 推送 + 大屏提示</td></tr>
+<tr><td>扣分发生</td><td>被扣分孩子 + 全体家长</td><td>App 推送（扣分类建议强提醒）</td></tr>
+<tr><td>申诉待处理</td><td>全部家长</td><td>App 推送（强提醒+声音）</td></tr>
+<tr><td>兑换成功</td><td>孩子 + 全体家长</td><td>App 推送 + 大屏庆祝动效</td></tr>
+<tr><td>实物待核销</td><td>全部家长</td><td>App 推送 + 待办徽标</td></tr>
+<tr><td>成就达成</td><td>全员</td><td>App 推送 + 大屏动效</td></tr>
+<tr><td>每周 AI 报告</td><td>全部家长</td><td>App 推送 + 大屏摘要</td></tr>
+<tr><td>商城冻结触发 / 解冻</td><td>被冻结孩子 + 全体家长</td><td>App 推送（<strong>强提醒</strong>，含原因与解冻时间）</td></tr>
+<tr><td>兑换时段变更</td><td>全体孩子</td><td>App 推送（避免"突然不能兑了"的困惑）</td></tr>
+<tr><td>奖励积分调高</td><td>正在为该奖励攒分的孩子</td><td>App 推送（含原价与新价）</td></tr>
+<tr><td>定期即将到期</td><td>孩子 + 全体家长</td><td>App 推送（到期前 3 天 + 到期当天）</td></tr>
+<tr><td>利息到账</td><td>孩子</td><td>App 推送 + 大屏展示（正反馈强化）</td></tr>
+<tr><td>家长登录与授权</td><td>家长</td><td>微信服务通知 / 短信（防账号被盗）</td></tr>
+</tbody>
+</table>
+
+<h3 id="sub5b">5.11 孩子端分龄设计 <span class="tag t-p0">P0</span></h3>
+<table>
+<thead><tr><th style="width:12%">年龄段</th><th style="width:16%">UI 复杂度</th><th style="width:34%">核心设计</th><th>功能裁剪</th></tr></thead>
+<tbody>
+<tr><td><strong>4–8 岁</strong><br>幼儿园/小学低年级</td><td>极简语音版</td><td>大图标 + 超大按钮 + 语音播报 + 动画反馈；不依赖文字阅读；颜色鲜艳高对比</td><td>无文字详情、无申诉、无积分赠送、无储蓄</td></tr>
+<tr><td><strong>8–12 岁</strong><br>小学高年级</td><td>图文完整版</td><td>完整功能：提交、申诉、兑换、储蓄、查看榜单与成长曲线</td><td>全部功能开放</td></tr>
+<tr><td><strong>12–18 岁</strong><br>初中以上</td><td>自主隐私版</td><td>克制的视觉风格；强调"我的数据我可见"：可查看完整流水、操作人、冲正记录；可隐藏部分倒计时类元素以减少催促感</td><td>全部功能 + 数据透明与申诉权</td></tr>
+</tbody>
+</table>
+<p>分档由家长设置的出生年份自动判定，边界年龄（如 8 岁、12 岁）由家长手动锁定可覆盖。</p>
+
+<h3 id="sub5c">5.12 账本导出与数据自主权 <span class="tag t-p0">P0</span></h3>
+<ul>
+<li>管理员可导出 <strong>CSV / Excel</strong>，字段：时间戳、孩子、操作人、类型、分值、事由、关联任务、举证图片、状态、冲正关联 ID。</li>
+<li>导出范围：全量流水 / 指定孩子 / 指定时间区间 / 指定积分类型。</li>
+<li><strong>对外分享视图</strong>：生成只读账本快照链接或图片，可分享给不在使用本应用的家庭成员（如外祖父母）查看。</li>
+<li>数据归属明确：所有家庭数据归家庭所有，支持随时全量删除账号与数据。</li>
+</ul>
+
+<!-- ══════════════════ 6 ══════════════════ -->
+<h2 id="s6"><span class="no">CHAPTER 06</span>6. 关键流程</h2>
+
+<figure>
+<svg viewBox="0 0 680 372" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>任务提交与审核流程</title>
+<desc>孩子完成任务后提交记录并举证，家长审核，通过后积分入账，驳回则附理由退回。</desc>
+<defs>
+<marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+
+<rect x="40" y="40" width="170" height="56" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="125" y="62" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="14" font-weight="500" fill="#085041">孩子完成任务</text>
+<text x="125" y="82" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="12" fill="#0F6E56">孩子端点击提交</text>
+
+<rect x="240" y="40" width="170" height="56" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="325" y="62" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="14" font-weight="500" fill="#085041">填写记录 + 举证</text>
+<text x="325" y="82" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="12" fill="#0F6E56">文字与图片至少一项</text>
+
+<rect x="440" y="40" width="170" height="56" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="525" y="62" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="14" font-weight="500" fill="#085041">进入家长审核队列</text>
+<text x="525" y="82" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="12" fill="#0F6E56">推送全部家长</text>
+
+<path d="M212 68H236" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar3)"/>
+<path d="M412 68H436" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar3)"/>
+
+<path d="M525 98V166" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar3)"/>
+
+<rect x="440" y="170" width="170" height="56" rx="10" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="525" y="192" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="14" font-weight="500" fill="#633806">家长审核判断</text>
+<text x="525" y="212" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="12" fill="#854F0B">查看举证内容</text>
+
+<path d="M440 198H335Q325 198 325 208V286" fill="none" stroke="#3B6D11" stroke-width="1.5" marker-end="url(#ar3)"/>
+<text x="374" y="188" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#3B6D11">通过</text>
+
+<path d="M525 228V286" fill="none" stroke="#A32D2D" stroke-width="1.5" marker-end="url(#ar3)"/>
+<text x="556" y="258" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#A32D2D">驳回</text>
+
+<rect x="240" y="290" width="170" height="56" rx="10" fill="#EAF3DE" stroke="#3B6D11" stroke-width="0.5"/>
+<text x="325" y="312" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="14" font-weight="500" fill="#27500A">积分入账</text>
+<text x="325" y="332" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="12" fill="#3B6D11">更新余额 / 榜单 / 成就</text>
+
+<rect x="440" y="290" width="170" height="56" rx="10" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="525" y="312" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="14" font-weight="500" fill="#791F1F">附理由退回</text>
+<text x="525" y="332" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="12" fill="#A32D2D">孩子可见，可重新提交</text>
+
+<path d="M410 318H436" fill="none" stroke="#888780" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar3)"/>
+</svg>
+<figcaption>图 4 · 任务提交与人工审核流程</figcaption>
+</figure>
+
+<h3>6.2 惩罚与申诉流程</h3>
+<ol>
+<li>家长在规则库点选规则（或手动新建扣分），选择对象与分值，确认。</li>
+<li>系统写入扣分记录 → <strong>全局公开</strong> → 推送孩子与全体家长 → 大屏榜单即时刷新。</li>
+<li>孩子如不认同，可在 <strong>48 小时内</strong>一键发起申诉，附说明与图片。</li>
+<li>家长收到强提醒，进入申诉处理：通过（自动生成冲正记录）/ 部分抵扣（调整分值生成冲正）/ 维持原判（二次确认）。</li>
+<li>申诉结果全程公开可见，孩子可查看处理理由。</li>
+</ol>
+
+<h3>6.3 AI 建议到上线的流程</h3>
+<ol>
+<li>每周定时任务触发，读取本家庭近 4 周积分、任务、扣分、兑换数据。</li>
+<li>AI 生成报告：趋势解读 + 亮点 + 风险 + 3 条任务建议 + 奖励建议，每条建议标注依据数据。</li>
+<li>推送家长端，同时大屏展示摘要（不含任务建议细节，避免在孩子面前产生"被算计"感）。</li>
+<li>家长点击「采纳」→ 建议进入<strong>待审核任务池</strong>（状态标记"AI 建议"）。</li>
+<li>家长二次确认（可编辑任务名、分值、周期、扣分策略）→ 正式上线 → 推送孩子。</li>
+</ol>
+
+<h3>6.4 兑换履约流程</h3>
+<ol>
+<li>孩子在商城浏览奖励详情（含所需积分、剩余库存、可兑换次数、履约说明）。</li>
+<li>点击兑换 → <strong>服务端双重校验</strong>：① 当前时间是否命中允许时段；② 商城（含该孩子）是否处于冻结状态。任一不通过则拒绝并返回明确原因。</li>
+<li>校验通过 → 二次确认（显示"兑换后余额：X 分"，余额可为负）→ 积分实时扣除 → 生成不可删除的兑换记录，<strong>快照当前兑换积分</strong>。</li>
+<li>按奖励类型分流：<strong>即时型</strong>直接完成；<strong>特权型</strong>生成凭证（含额度、有效期、编号）推送至孩子端；<strong>实物型</strong>进入家长待核销队列。</li>
+<li>家长完成实物交付后，在待核销列表点「已交付」→ 记录标记核销完成 → 通知孩子 → 大屏可展示"近日已兑现"记录。</li>
+</ol>
+
+<h3>6.5 存储与利息发放流程</h3>
+<ol>
+<li>孩子选择存储方式：<strong>活期</strong>（即时生效，无利息）或 <strong>定期</strong>（选择期限档位，锁定至到期）。</li>
+<li>选择定期时，系统展示该档位的利率与预计到期利息（<code>本金 × 利率 × 期限 ÷ 12</code>），孩子确认后积分从可用余额划入定期账户，写入一条"存储划转"记录。</li>
+<li>到期前 3 天推送提醒；到期当天系统自动执行：</li>
+<li>计算利息并<strong>写入账本（类型：利息收入）</strong> → 本金与利息<strong>一并转回活期</strong> → 推送孩子与家长 → 大屏可展示利息到账。</li>
+<li>若配置了"自动续存"，则滚动为同等期限的新定期；否则保持活期状态，等待孩子再投资。</li>
+<li>若在到期前支取：<strong>利息作废</strong>，本金全额退回活期，写入划转记录；支取前弹出"将损失利息约 XX 分"的二次确认。</li>
+</ol>
+<div class="rule">
+<div class="rt">利息发放的记账原则</div>
+<p>利息是<strong>唯一会凭空增加总资产的变动类型</strong>，因此必须独立写入账本、留存计算依据（本金、利率、期限、到期日），并可被审计。绝不允许"直接改余额"式的静默加值——否则一旦家长发现积分涨了却查不到来源，整个账本的可信度会崩塌。提前支取不计息的设计，则是让"破坏长期计划有明确代价"这一常识通过体验而非说教传递给孩子。</p>
+</div>
+
+<h3>6.6 商城冻结触发与解冻流程</h3>
+<ol>
+<li><strong>触发</strong>：家长手动触发，或触发带"冻结商城"动作的惩罚规则，或命中自动冻结条件。</li>
+<li>系统创建冻结记录（记录来源、范围、原因、起止时间）→ <strong>强提醒推送</strong>被冻结孩子与全体家长 → 大屏显示冻结状态标识。</li>
+<li>冻结生效：孩子端与家长端商城<strong>转为只读</strong>，兑换按钮禁用并展示原因与解冻时间；<strong>待核销订单照常履约，任务提交与赚分不受影响</strong>。</li>
+<li><strong>解冻</strong>：到期自动解冻，或家长提前手动解冻 → 推送通知 → 商城恢复正常兑换。</li>
+<li>解冻不追溯：冻结期间未兑换的奖励<strong>不补差价、不延长有效期</strong>。</li>
+</ol>
+
+<!-- ══════════════════ 7 ══════════════════ -->
+<h2 id="s7"><span class="no">CHAPTER 07</span>7. 信息架构</h2>
+
+<div class="grid2">
+<div class="box">
+<div class="bt">家长端（5 个 Tab）</div>
+<p>① <strong>首页</strong>：待办中心（待审核 N 条 / 待核销 N 条 / 待申诉 N 条）、今日概览、快捷记分、一键扣分、<strong>冻结状态常驻提示</strong><br>
+② <strong>任务</strong>：任务列表与编辑、任务日历、AI 建议池<br>
+③ <strong>榜单</strong>：总榜/周榜/月榜/分类榜/单任务榜切换、成长曲线<br>
+④ <strong>商城</strong>：奖励上架与编辑、<strong>兑换时段设置</strong>、<strong>冻结开关</strong>、待核销、待使用凭证、兑换记录<br>
+⑤ <strong>我的/家庭</strong>：成员管理、规则库、<strong>存储利率设置</strong>、设置、导出账本、榜单配置、AI 报告</p>
+</div>
+<div class="box">
+<div class="bt">孩子端（4 个 Tab，分龄适配）</div>
+<p>① <strong>今日</strong>：今日任务清单、待提交任务、我的余额大数字、Streak 火焰、<strong>可用/定期余额分列</strong><br>
+② <strong>兑换</strong>：积分商城（<strong>时段与冻结状态前置提示</strong>）、"还差 N 分"提示、<strong>我的存钱罐与存款利率</strong><br>
+③ <strong>成长</strong>：等级进度、成就墙、成长曲线、我的明细与冲正记录<br>
+④ <strong>大屏</strong>：投屏控制、配对码、我的成就展示</p>
+</div>
+</div>
+
+<div class="box" style="margin-top:14px">
+<div class="bt">客厅大屏</div>
+<p>家庭总览头图 → 本周榜单 → 今日之星 → 成长曲线 → 成就墙 → 待办提醒 → <strong>定期到期与利息到账提醒</strong> → <strong>商城状态提示（开放中/时段受限/已冻结）</strong> → 家庭留言（循环轮播，家长可在手机端遥控切换）</p>
+</div>
+
+<!-- ══════════════════ 8 ══════════════════ -->
+<h2 id="s8"><span class="no">CHAPTER 08</span>8. 核心数据模型</h2>
+<p>所有业务表以 <code>tenant_id</code> 为最顶层隔离键，这是多租户能力的根基。</p>
+
+<table>
+<thead><tr><th style="width:22%">实体</th><th style="width:38%">核心字段</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>tenant</code></td><td>id、name、invite_code、settings、created_at</td><td>租户 = 一个家庭</td></tr>
+<tr><td><code>member</code></td><td>id、tenant_id、role(admin/parent/child)、name、avatar、birth_year、openid、status</td><td>家长与孩子统一表，角色区分</td></tr>
+<tr><td><code>task</code></td><td>id、tenant_id、type(daily/special)、category、title、icon、points、cycle、deduct_on_fail、deadline、evidence_policy、source(manual/ai)、status</td><td>任务定义，source 标记 AI 来源</td></tr>
+<tr><td><code>task_submission</code></td><td>id、task_id、child_id、proof_images[]、note、submitted_at、review_status、reviewer_id、review_note、reviewed_at</td><td>提交与审核</td></tr>
+<tr><td><code>point_ledger</code></td><td>id、tenant_id、child_id、type、amount、balance_after、reason、source_type、source_id、operator_id、is_reversed、reversed_by、reversal_reason、created_at</td><td><strong>核心账本表</strong>，只增不改不删</td></tr>
+<tr><td><code>penalty_rule</code></td><td>id、tenant_id、target_child_ids[]、title、points、default_reason、category、need_proof、appealable、status</td><td>扣分规则库</td></tr>
+<tr><td><code>appeal</code></td><td>id、ledger_id、child_id、reason、proof_images[]、result、resolution、reviewer_id、created_at</td><td>申诉记录</td></tr>
+<tr><td><code>reward</code></td><td>id、tenant_id、type(physical/privilege/instant)、title、image、points、stock、per_person_limit、validity、condition、<strong>origin_points</strong>、status</td><td>商城奖励；points 为当前价，origin_points 记录初始价用于调价留痕</td></tr>
+<tr><td><code>redemption</code></td><td>id、reward_id、child_id、ledger_id、<strong>points_snapshot</strong>、status(pending_fulfill/fulfilled/used)、fulfilled_by、fulfilled_at</td><td>兑换与核销；<strong>points_snapshot 快照下单时积分</strong>，改价不追溯</td></tr>
+<tr><td><code>redeem_window</code></td><td>id、tenant_id、mode(daily/weekly/custom)、weekdays[]、start_time、end_time、start_date、end_date、status</td><td>兑换时段配置，支持每日/按星期/自定义区间三种模式</td></tr>
+<tr><td><code>mall_freeze</code></td><td>id、tenant_id、scope(family/single_child)、target_child_ids[]、source(manual/rule/auto)、rule_id、reason、start_at、end_at、status</td><td>商城冻结记录，支持手动/规则/自动三种来源与全家庭/单孩子两种范围</td></tr>
+<tr><td><code>deposit</code></td><td>id、tenant_id、child_id、type(demand/fixed)、term_months、principal、rate、interest、goal_id、status(active/matured/withdrawn)、placed_at、mature_at</td><td>存储账户；定期到期后 interest 写入账本并转活期</td></tr>
+<tr><td><code>savings_goal</code></td><td>id、child_id、title、target_points、saved_points、term_months、status</td><td>储蓄目标（存钱罐），绑定对应定期存款</td></tr>
+<tr><td><code>achievement</code></td><td>id、tenant_id、child_id、type、title、icon、unlocked_at</td><td>成就徽章</td></tr>
+<tr><td><code>level</code></td><td>level、title、icon、min_cumulative_points</td><td>等级配置</td></tr>
+<tr><td><code>ai_report</code></td><td>id、tenant_id、week_range、insight_json、suggestions_json、status、adopted_count</td><td>AI 周报</td></tr>
+</tbody>
+</table>
+
+<div class="rule">
+<div class="rt">账本余额的计算原则</div>
+<p><code>balance_after</code> 在每笔写入时快照存储，便于高频读取与对账；同时以 <code>point_ledger</code> 聚合查询作为校验，两者在定时任务中做一致性核对。</p>
+<p><strong>存储类记录的记账处理：</strong>存入定期与取出定期均为<strong>总量不变</strong>的划转，不影响总资产，仅改变分布；只有"利息收入"是真正增加总资产的记录，需实际写入账本。存储划转在账本中以独立类型记录但不改变可用余额，保证账本可完整追溯每一笔资金的去向。</p>
+</div>
+
+<!-- ══════════════════ 9 ══════════════════ -->
+<h2 id="s9"><span class="no">CHAPTER 09</span>9. 多租户架构</h2>
+
+<figure>
+<svg viewBox="0 0 680 376" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>多租户架构与数据隔离</title>
+<desc>平台层承载多租户，每个租户为独立家庭，租户间数据严格隔离，共享底层基础设施。</desc>
+
+<rect x="40" y="36" width="600" height="316" rx="20" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="60" y="60" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="14" font-weight="500" fill="#3C3489">应用平台层 · 多租户</text>
+<text x="620" y="60" text-anchor="end" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="12" fill="#534AB7">tenant_id 强隔离</text>
+
+<rect x="60" y="80" width="180" height="180" rx="12" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="150" y="102" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="14" font-weight="500" fill="#085041">租户 A · 我家</text>
+<text x="80" y="130" font-family="system-ui,sans-serif" font-size="12.5" fill="#0F6E56">家长 × 4</text>
+<text x="80" y="156" font-family="system-ui,sans-serif" font-size="12.5" fill="#0F6E56">孩子 × 2</text>
+<text x="80" y="182" font-family="system-ui,sans-serif" font-size="12.5" fill="#0F6E56">任务 / 规则 / 商城</text>
+<text x="80" y="208" font-family="system-ui,sans-serif" font-size="12.5" fill="#0F6E56">积分账本（不可删）</text>
+<text x="80" y="234" font-family="system-ui,sans-serif" font-size="12.5" fill="#0F6E56">榜单 / 成就 / 储蓄</text>
+
+<rect x="250" y="80" width="180" height="180" rx="12" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+<text x="340" y="102" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="14" font-weight="500" fill="#444441">租户 B · 预留</text>
+<text x="270" y="130" font-family="system-ui,sans-serif" font-size="12.5" fill="#5F5E5A">未来：他人家庭</text>
+<text x="270" y="156" font-family="system-ui,sans-serif" font-size="12.5" fill="#5F5E5A">结构完全一致</text>
+<text x="270" y="182" font-family="system-ui,sans-serif" font-size="12.5" fill="#5F5E5A">数据互不可见</text>
+<text x="270" y="208" font-family="system-ui,sans-serif" font-size="12.5" fill="#5F5E5A">独立存储与备份</text>
+<text x="270" y="234" font-family="system-ui,sans-serif" font-size="12.5" fill="#5F5E5A">独立账单与配额</text>
+
+<rect x="440" y="80" width="180" height="180" rx="12" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+<text x="530" y="102" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="14" font-weight="500" fill="#444441">租户 C · 预留</text>
+<text x="460" y="130" font-family="system-ui,sans-serif" font-size="12.5" fill="#5F5E5A">未来：商业化</text>
+<text x="460" y="156" font-family="system-ui,sans-serif" font-size="12.5" fill="#5F5E5A">按套餐分配功能</text>
+<text x="460" y="182" font-family="system-ui,sans-serif" font-size="12.5" fill="#5F5E5A">功能开关控制</text>
+<text x="460" y="208" font-family="system-ui,sans-serif" font-size="12.5" fill="#5F5E5A">存储配额上限</text>
+<text x="460" y="234" font-family="system-ui,sans-serif" font-size="12.5" fill="#5F5E5A">用量统计</text>
+
+<rect x="60" y="280" width="560" height="52" rx="10" fill="#CECBF6" stroke="#534AB7" stroke-width="0.5"/>
+<text x="80" y="299" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#26215C">共享基础设施</text>
+<text x="80" y="319" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="12" fill="#3C3489">账号与登录体系 · 对象存储（图片举证） · 消息推送 · AI 推理服务 · 大屏配对服务</text>
+</svg>
+<figcaption>图 5 · 多租户架构与数据隔离示意</figcaption>
+</figure>
+
+<div class="rule">
+<div class="rt">当前策略：单家庭自用，多租户预留</div>
+<p>本期仅运营一个家庭（租户 A），但数据模型、鉴权中间件、文件存储路径均按租户维度设计。若未来产品化，只需开放注册与租户创建流程，业务代码零改动。租户 B/C 在图中标记为"预留"，不代表首期开发范围。</p>
+</div>
+
+<table>
+<thead><tr><th style="width:24%">隔离维度</th><th>实现要求</th></tr></thead>
+<tbody>
+<tr><td>数据隔离</td><td>所有业务查询强制注入 <code>tenant_id</code> 条件，禁止裸查询；在 ORM/DAO 层统一拦截而非依赖业务自觉</td></tr>
+<tr><td>文件隔离</td><td>图片举证、头像、奖励图按 <code>{tenant_id}/</code> 路径前缀存储，签名 URL 带租户校验</td></tr>
+<tr><td>缓存隔离</td><td>缓存 key 前缀包含 <code>tenant_id</code>，防止跨租户缓存污染</td></tr>
+<tr><td>AI 数据隔离</td><td>AI 推理上下文按租户组装，禁止跨租户数据混入同一上下文</td></tr>
+<tr><td>备份隔离</td><td>按租户独立备份策略，支持单租户独立恢复</td></tr>
+</tbody>
+</table>
+
+<!-- ══════════════════ 10 ══════════════════ -->
+<h2 id="s10"><span class="no">CHAPTER 10</span>10. 非功能需求</h2>
+<table>
+<thead><tr><th style="width:18%">维度</th><th>要求</th></tr></thead>
+<tbody>
+<tr><td>性能</td><td>首页首屏 &lt; 1.5s；账本列表 &lt; 1s；大屏 5s 内完成连接与首帧渲染；提交与审核操作 &lt; 300ms 响应</td></tr>
+<tr><td>数据可靠性</td><td>账本写入强一致，余额快照与聚合校验每日对账；图片上传成功率 &gt; 99.5%</td></tr>
+<tr><td>安全</td><td>全链路 HTTPS；孩子端与家长端操作权限强隔离；敏感操作（成员管理、冲正、导出）二次确认；家长登录新设备推送告警</td></tr>
+<tr><td>隐私</td><td>儿童个人信息最小化收集（仅姓名、头像、出生年份）；图片举证仅家庭内可见；不做任何第三方数据共享；符合《个人信息保护法》与《儿童个人信息网络保护规定》</td></tr>
+<tr><td>可用性</td><td>核心服务可用性 ≥ 99.5%；弱网环境下提交支持本地缓存 + 自动重试</td></tr>
+<tr><td>兼容</td><td>iOS 14+ / Android 9+ / 主流电视盒子与智能电视；支持投屏与浏览器访问</td></tr>
+<tr><td>可访问性</td><td>4–8 岁档位禁用需精细操作的小控件，触控热区 ≥ 48dp；关键状态不仅靠颜色区分（涨跌同时用 +/- 符号）</td></tr>
+</tbody>
+</table>
+
+<div class="rule">
+<div class="rt">颜色规范（中国用户习惯）</div>
+<p>涨红跌绿：积分增加用红色 <code>#E24B4A</code>，积分减少用绿色 <code>#3B6D11</code>。大屏与移动端统一遵循此约定，不可套用欧美市场的涨绿跌红。</p>
+</div>
+
+<!-- ══════════════════ 11 ══════════════════ -->
+<h2 id="s11"><span class="no">CHAPTER 11</span>11. 版本规划</h2>
+
+<h3>MVP（v0.1）· 家庭积分闭环跑通</h3>
+<table>
+<thead><tr><th style="width:16%">模块</th><th>包含功能</th></tr></thead>
+<tbody>
+<tr><td>家庭与成员</td><td>微信登录、家庭创建与邀请码、多家长自定义（名称/头像）、孩子管理（名称/头像/年龄）、家长代操作</td></tr>
+<tr><td>任务体系</td><td>日常任务（日/周/月）、单次特殊任务、任务 CRUD、图标与分值</td></tr>
+<tr><td>积分账本</td><td>提交与图文举证、家长人工审核、扣分记录、余额与明细、冲正机制、CSV 导出</td></tr>
+<tr><td>惩罚机制</td><td>扣分规则库、一键扣分、手动录入强制填原因</td></tr>
+<tr><td>积分商城</td><td>奖励上架与<strong>编辑改价</strong>（三类履约）、孩子兑换、实物型手动核销、特权型凭证生成、<strong>兑换时段限制</strong>、<strong>商城冻结（手动 + 规则触发）</strong></td></tr>
+<tr><td>存储机制</td><td>活期存取、<strong>定期存款与利率设置</strong>、到期利息自动发放、提前支取利息作废</td></tr>
+<tr><td>榜单</td><td>总榜/周榜/月榜/单任务榜/分类榜、榜单后台配置</td></tr>
+<tr><td>通知</td><td>审核提醒、扣分提醒、兑换提醒（App 内 + 微信服务通知）</td></tr>
+<tr><td>孩子端</td><td>今日任务、我的积分、我的明细、兑换（8–12 岁档为主）</td></tr>
+</tbody>
+</table>
+
+<h3>v0.2 · 激励强化</h3>
+<ul>
+<li>申诉通道与处理流程（P1，强烈建议并入 MVP）</li>
+<li>连续打卡 Streak + 连续达标加成</li>
+<li>成长等级 + 成就徽章墙</li>
+<li><strong>积分存储机制增强</strong>：多档期定期、利率对比卡、自动续存、存款凭证导出、储蓄目标进度条</li>
+<li>孩子间积分赠送</li>
+<li>4–8 岁极简语音档位、12–18 岁隐私自主档位</li>
+<li>成长曲线与基础图表（趋势、构成、完成率）</li>
+<li><strong>冻结期视觉表现</strong>：大屏冻结状态灯箱、孩子端"解冻倒计时"组件</li>
+</ul>
+
+<h3>v0.3 · 智能与客厅</h3>
+<ul>
+<li><strong>客厅大屏看板</strong>（含待办提醒、今日之星、成就庆祝动效、遥控切换）</li>
+<li><strong>AI 每周家庭报告</strong>（趋势解读 + 亮点 + 风险 + 3 条任务建议 + 采纳上线流程）</li>
+<li>数据洞察仪表盘与健康度评分</li>
+<li>家庭会议模式、留言板、大屏合影轮播</li>
+</ul>
+
+<h3>未来演进储备</h3>
+<ul>
+<li>多租户 SaaS 化：开放注册、租户创建、套餐与配额</li>
+<li>家庭 PK 赛（跨家庭任务挑战）、成长报告导出为年度纪念册</li>
+<li>孩子成长档案（长期行为数据与阶段性总结）</li>
+</ul>
+
+<!-- ══════════════════ 12 ══════════════════ -->
+<h2 id="s12"><span class="no">CHAPTER 12</span>12. 待确认问题</h2>
+<p>以下问题在首版开发前需确认，避免返工：</p>
+<table>
+<thead><tr><th style="width:6%">编号</th><th style="width:34%">问题</th><th>建议默认方案</th></tr></thead>
+<tbody>
+<tr><td>Q1</td><td>H5 与 App 的关系：是否需要 H5 与 App 功能完全一致？大屏投屏用哪套端实现？</td><td>以 App 为完整能力端，H5 覆盖高频轻量场景（查看、提交、审核），大屏为独立 H5 页面</td></tr>
+<tr><td>Q2</td><td>孩子端是否需要"家庭外"访问（如学校、亲戚家临时使用）？是否需要访客身份？</td><td>暂不需要，家庭数据仅在家庭内部共享</td></tr>
+<tr><td>Q3</td><td>管理员与家长是否需要权限区分（如仅管理员可删除成员）？你已选择同等权限，是否在成员管理上保留差异？</td><td>成员增删、家庭设置、导出仅管理员；记分/审核/上架等日常操作全体家长平等</td></tr>
+<tr><td>Q4</td><td>周期任务在无提交情况下是否自动扣分？自动扣分与"人工审核"原则是否冲突？</td><td>不做自动扣分。周期任务未完成由家长在日历上一键触发扣分（走规则库），保持"扣分必经家长手"的公信力</td></tr>
+<tr><td>Q5</td><td>积分是否需要与外部系统打通（学校积分、云端家长 App）？</td><td>首期不打通，独立闭环</td></tr>
+<tr><td>Q6</td><td>家长采纳 AI 建议是否给正向积分反馈（鼓励家长持续使用 AI）？</td><td>不做。积分只针对孩子行为，保持"积分=孩子努力"这一定义不模糊</td></tr>
+<tr><td>Q7</td><td>大屏展示是否默认包含孩子姓名与余额？是否有隐私顾虑（如有外人到家）？</td><td>提供"大屏隐私模式"开关，可切换为昵称显示或仅显示名次不显示具体分值</td></tr>
+<tr><td>Q8</td><td>图片举证的存储与保留期限？是否需要自动清理机制？</td><td>举证图片保留至数据导出完成后 1 年，可手动清理；提供家庭总量配额</td></tr>
+<tr><td>Q9</td><td><strong>兑换时段的默认时段是什么？是否需要工作日与周末分别设置？</strong></td><td>默认每日 19:00–21:00；支持为工作日与周末分别配置不同时段</td></tr>
+<tr><td>Q10</td><td><strong>冻结触发后，已提交但未审核的任务与待核销订单是否继续正常处理？</strong></td><td>全部照常处理。冻结只约束"花"，不惩罚"挣"和既得权益，避免孩子产生"什么都不算了"的挫败感</td></tr>
+<tr><td>Q11</td><td><strong>定期利息是否允许复利（利息自动再投入产生新利息）？</strong></td><td>建议不做复利，到期利息一次性转入活期，由孩子决定是否再次存入。复利会让积分增长脱离劳动价值，且不利于孩子理解"到期拿到多少就是多少"</td></tr>
+<tr><td>Q12</td><td><strong>兑换时段是家庭统一，还是每个孩子可单独设置？</strong></td><td>建议家庭统一，避免兄弟姐妹之间因时段不同产生攀比争议</td></tr>
+<tr><td>Q13</td><td><strong>改价后是否需要保留并展示历史价格（如"原价500分，现价600分"）？</strong></td><td>建议保留价格变更历史并对孩子可见，"规则可预期"的价值高于隐藏调价</td></tr>
+</tbody>
+</table>
+
+<!-- ══════════════════ 13 ══════════════════ -->
+<h2 id="s13"><span class="no">CHAPTER 13</span>13. 附：积分规则样例</h2>
+<p>以下为一份可直接录入系统的完整规则配置样例，用于开发联调与产品验证。</p>
+
+<h3>13.1 日常任务（周期型）</h3>
+<table>
+<thead><tr><th>任务</th><th>分类</th><th>周期</th><th>分值</th><th>未完成策略</th><th>举证</th></tr></thead>
+<tbody>
+<tr><td>20 分钟阅读</td><td>学习</td><td>每日</td><td>+10</td><td>连续 2 日未完成扣 5</td><td>图文必填</td></tr>
+<tr><td>整理书包与书桌</td><td>习惯</td><td>每日</td><td>+5</td><td>不扣分</td><td>文字</td></tr>
+<tr><td>练琴 30 分钟</td><td>技能</td><td>每周二/四/六</td><td>+15</td><td>每次未完成扣 5</td><td>图文必填</td></tr>
+<tr><td>帮妈妈做一次家务</td><td>家务</td><td>每周</td><td>+20</td><td>不扣分</td><td>图文必填</td></tr>
+<tr><td>户外运动 1 小时</td><td>运动</td><td>每日</td><td>+10</td><td>不扣分</td><td>文字</td></tr>
+<tr><td>按时睡觉（22:00 前）</td><td>习惯</td><td>每日</td><td>+8</td><td>未完成扣 3</td><td>免举证（家长确认）</td></tr>
+</tbody>
+</table>
+
+<h3>13.2 单次特殊任务</h3>
+<table>
+<thead><tr><th>任务</th><th>分类</th><th>分值</th><th>有效期</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td>主动帮助同学</td><td>礼貌</td><td>+15</td><td>长期</td><td>家长临时创建</td></tr>
+<tr><td>期末考试进步 10 名</td><td>学习</td><td>+100</td><td>本学期</td><td>触发后家长可手动替换为其他成就型任务</td></tr>
+<tr><td>整理自己的房间大扫除</td><td>家务</td><td>+30</td><td>本周末</td><td>需附完工照片</td></tr>
+</tbody>
+</table>
+
+<h3>13.3 惩罚规则库</h3>
+<table>
+<thead><tr><th>规则</th><th>扣分</th><th>分类</th><th>附带动作</th><th>需举证</th><th>可申诉</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td>作业未按时完成</td><td>−5</td><td>学习</td><td>仅扣分</td><td>否</td><td>是</td><td>最高频规则，一键触发</td></tr>
+<tr><td>拖拉不按时出门</td><td>−3</td><td>习惯</td><td>仅扣分</td><td>否</td><td>是</td><td>轻量级，避免孩子觉得"一次扣太多"</td></tr>
+<tr><td>说谎</td><td>−20</td><td>诚信</td><td><strong>扣分 + 冻结商城 7 天</strong></td><td>是</td><td>否</td><td>严重项；冻结期间仍可赚分，保留"攒着但暂时花不了"的约束</td></tr>
+<tr><td>对家人不礼貌</td><td>−10</td><td>礼貌</td><td>仅扣分</td><td>是</td><td>是</td><td>需附说明</td></tr>
+<tr><td>发脾气摔东西</td><td>−15</td><td>情绪</td><td><strong>扣分 + 冻结商城 3 天</strong></td><td>是</td><td>是</td><td>短期冻结，重在行为纠正而非剥夺资产</td></tr>
+<tr><td>连续三天未完成每日任务</td><td>−10</td><td>习惯</td><td>仅扣分</td><td>否</td><td>是</td><td>可与自动冻结条件配合使用</td></tr>
+</tbody>
+</table>
+<div class="card warn">
+<p><strong>惩罚设计原则：</strong>扣分与冻结应<strong>组合使用而非滥用</strong>。建议把"扣分"用于纠正具体行为，把"冻结"用于处理信任问题（说谎、屡次违约）。对低龄孩子冻结不宜超过 7 天，对高年龄段孩子冻结不宜超过 3 天——过长的冻结会让孩子彻底放弃努力，反而削弱激励。</p>
+</div>
+
+<h3>13.4 积分商城</h3>
+<table>
+<thead><tr><th>奖励</th><th>类型</th><th>所需积分</th><th>库存</th><th>限兑</th><th>履约说明</th></tr></thead>
+<tbody>
+<tr><td>周末电影夜（选片权）</td><td>特权型</td><td>120</td><td>不限</td><td>每月 1 次</td><td>生成凭证，有效期 30 天</td></tr>
+<tr><td>游戏时长 30 分钟</td><td>特权型</td><td>80</td><td>不限</td><td>每周 2 次</td><td>生成 30 分钟额度凭证</td></tr>
+<tr><td>乐高小套装</td><td>实物型</td><td>500</td><td>1</td><td>每人 1 次</td><td>家长采购后核销</td></tr>
+<tr><td>免除一次惩罚</td><td>即时型</td><td>200</td><td>不限</td><td>每月 1 次</td><td>下单即完成，生成豁免凭证</td></tr>
+<tr><td>决定周末去哪玩</td><td>即时型</td><td>150</td><td>不限</td><td>不限</td><td>下单即完成</td></tr>
+<tr><td>一次额外的绘本</td><td>实物型</td><td>300</td><td>3</td><td>不限</td><td>与孩子共同挑选书目后购买</td></tr>
+</tbody>
+</table>
+
+<h3>13.5 存储利率与储蓄目标样例</h3>
+<table>
+<thead><tr><th>档位</th><th>期限</th><th>利率</th><th>存入 500 分到期可得</th><th>设计意图</th></tr></thead>
+<tbody>
+<tr><td>活期</td><td>随时</td><td>0%</td><td>500</td><td>保留基础选项，突出定期的吸引力</td></tr>
+<tr><td>短期</td><td>1 个月</td><td>2%</td><td>约 501 分</td><td>让"存一次试试"门槛极低</td></tr>
+<tr><td>中期</td><td>3 个月</td><td>6%</td><td>约 515 分</td><td>主力档位，覆盖 4–8 周的日常目标</td></tr>
+<tr><td>长期</td><td>6 个月</td><td>14%</td><td>约 570 分</td><td>中等周期，感知明显的复利式增长</td></tr>
+<tr><td>超长期</td><td>12 个月</td><td>30%</td><td>约 650 分</td><td>对应大目标（如乐高 1200 分），设置利率上限防止通胀</td></tr>
+</tbody>
+</table>
+<p><strong>储蓄目标样例（绑定定期档位）：</strong></p>
+<table>
+<thead><tr><th>目标</th><th>所需积分</th><th>建议档位</th><th>达成周期</th><th>设计意图</th></tr></thead>
+<tbody>
+<tr><td>乐高城市系列</td><td>1200</td><td>12 个月超长期</td><td>约 8–10 周实际攒分</td><td>足够遥远的目标，配合短期商城奖励共同驱动</td></tr>
+<tr><td>自行车头盔</td><td>600</td><td>6 个月长期</td><td>约 4 周</td><td>中等目标，孩子能清晰感知进度</td></tr>
+<tr><td>一次海洋馆之旅</td><td>300</td><td>3 个月中期</td><td>约 2 周</td><td>短期目标，与商城奖励形成"长短期搭配"</td></tr>
+</tbody>
+</table>
+<p>经验参考：长期目标的建议周期为 8–12 周——短于 4 周缺乏挑战感，长于 12 周容易中途放弃导致储蓄清零。利率为<strong>模拟的虚拟利息</strong>，界面需明确提示"不会产生真实收益"，避免低龄孩子误认为积分能生出现金。</p>
+
+<h3>13.6 兑换时段与冻结配置样例</h3>
+<table>
+<thead><tr><th>配置项</th><th>示例值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>兑换时段总开关</td><td>开启</td><td>关闭则任何时间均可兑换</td></tr>
+<tr><td>工作日时段</td><td>周一至周五 19:00–21:00</td><td>晚饭后家庭时间，全家一起看商城做决定</td></tr>
+<tr><td>周末时段</td><td>周六、周日 09:00–20:00</td><td>周末放宽，适配白天安排</td></tr>
+<tr><td>特殊窗口</td><td>每月 1 日–10 日</td><td>可选的额外兑换窗口，用于月初集中兑换</td></tr>
+<tr><td>冻结策略</td><td>默认不冻结，按需手动或规则触发</td><td>不建议常态化使用，仅作为特定行为的即时后果</td></tr>
+</tbody>
+</table>
+<p><strong>典型冻结场景：</strong>孩子因"说谎"触发规则 → 扣 20 分 + 冻结商城 7 天 → 冻结期内孩子仍可正常赚分，商城变为只读并显示"解冻倒计时 6 天 23 小时" → 7 天后自动解冻并推送 → 期间已上架的实物型待核销订单照常履约，不受影响。</p>
+
+<h3>13.7 等级与成就样例</h3>
+<table>
+<thead><tr><th>等级</th><th>累计积分门槛</th><th>称号</th></tr></thead>
+<tbody>
+<tr><td>Lv.1</td><td>0</td><td>初识之光</td></tr>
+<tr><td>Lv.2</td><td>200</td><td>稳步前行</td></tr>
+<tr><td>Lv.3</td><td>600</td><td>勤学之星</td></tr>
+<tr><td>Lv.4</td><td>1200</td><td>自律少年</td></tr>
+<tr><td>Lv.5</td><td>2500</td><td>博学达人</td></tr>
+<tr><td>Lv.6</td><td>5000</td><td>璀璨之星</td></tr>
+</tbody>
+</table>
+<p><strong>成就样例：</strong>「首次兑换」「连续打卡 7 天」「家务满分月」「单周净增第一」「积分捐赠者」「扣分后逆袭」「连续零扣分周」「完成全部上架奖励」等 15–20 个，覆盖累计、品类、社交、兑换、特殊、家庭六类。</p>
+
+<hr class="sep">
+
+<h3>版本变更记录</h3>
+<table>
+<thead><tr><th style="width:10%">版本</th><th style="width:14%">日期</th><th>变更内容</th></tr></thead>
+<tbody>
+<tr><td>v1.0</td><td>2026-10-10</td><td>初版：经 5 轮需求沟通后定稿，含家庭成员、任务体系、积分账本、惩罚机制、积分商城、排行榜、成长体系、AI 教练、客厅大屏、通知、分龄设计、数据模型、多租户架构</td></tr>
+<tr><td><strong>v1.1</strong></td><td>2026-10-10</td><td><strong>商城兑换时段控制</strong>（新增 5.5.3）；<strong>商城冻结机制</strong>（新增 5.5.4，支持手动 / 规则 / 自动三种触发）；<strong>已上架奖励可编辑改价</strong>（新增 5.5.5，含改价不追溯与调价二次确认规则）；<strong>积分存储机制</strong>（5.7.3 由"储蓄目标"升级为活期/定期双轨存储，含家长可设利率、利息独立记账、提前支取利息作废，新增图 3）；<strong>新增全局规则 9/10/11</strong>（兑换双重约束、存储独立记账、改价不追溯）；新增流程 6.5 存储与利息发放、6.6 冻结触发与解冻；数据模型新增 <code>redeem_window</code> / <code>mall_freeze</code> / <code>deposit</code> 三张表，<code>reward</code> 与 <code>redemption</code> 增补字段；惩罚规则库新增"附带动作"维度；待确认问题增至 Q13</td></tr>
+</tbody>
+</table>
+
+<p style="color:var(--t3);font-size:13px;margin-top:30px">文档版本 v1.1 · 2026-10-10 · 本文档基于需求沟通结论整理，后续变更请更新版本号与变更记录。</p>
+
+</main>
+</div>
+</body>
+</html>
